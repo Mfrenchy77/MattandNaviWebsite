@@ -1,6 +1,4 @@
-from pathlib import Path
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -670,7 +668,7 @@ html = r'''<!DOCTYPE html>
         */
 
         const site = {
-            clinicUrl: "https://YOUR-CLINIC-WEBSITE.com",
+            clinicUrl: "#clinics",
 
             email: "mfrenchy77@gmail.com",
             phone: "619-408-8954",
@@ -1013,7 +1011,7 @@ html = r'''<!DOCTYPE html>
                         </strong>
 
                         <p>
-                            Visit my training website for clinic information and inquiries.
+                            Use the information here to learn more about clinics, then reach out directly.
                             I'd love to come work with you.
                         </p>
 
@@ -1098,7 +1096,7 @@ html = r'''<!DOCTYPE html>
 
                         <p>
                             For clinic information, hosting details, training opportunities,
-                            and scheduling, visit my main training website.
+                            and scheduling, reach out directly.
                         </p>
 
                         <div class="contact-actions">
@@ -1207,10 +1205,3 @@ html = r'''<!DOCTYPE html>
 </body>
 
 </html>
-'''
-
-out = Path("/mnt/data/mattandnavarro_post_championship.html")
-out.write_text(html, encoding="utf-8")
-
-print(f"Created: {out}")
-print(f"Size: {out.stat().st_size:,} bytes")

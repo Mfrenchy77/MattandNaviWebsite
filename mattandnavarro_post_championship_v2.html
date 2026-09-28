@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Matt & Navarro | Team USA Working Equitation</title>
+
+    <meta name="description"
+        content="The story of Matt French and Navarro representing Team USA at the 2026 WAWE Working Equitation World Championship in Jerez de la Frontera, Spain." />
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;700&family=Cinzel+Decorative:wght@400;700&family=Inter:wght@400;500;700;800&display=swap");
+
+        :root {
+            --bg: #050505;
+            --text: #f4f1ea;
+            --muted: rgba(244, 241, 234, 0.68);
+            --line: rgba(244, 241, 234, 0.14);
+            --button-bg: #f4f1ea;
+            --button-text: #111111;
+            --max-width: 1360px;
+            --content-width: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(var(--max-width), calc(100% - 32px));
+            margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(5, 5, 5, 0.58);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            transition: color 0.18s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+        }
+
+        .brand {
+            justify-self: center;
+            font-size: 0.98rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-cta,
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            font-weight: 800;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .nav-cta {
+            min-height: 42px;
+            padding: 0 18px;
+            background: var(--button-bg);
+            color: var(--button-text);
+        }
+
+        .button {
+            min-height: 52px;
+            padding: 0 22px;
+            border: 1px solid var(--line);
+        }
+
+        .button:hover,
+        .nav-cta:hover {
+            transform: translateY(-1px);
+        }
+
+        .button-primary {
+            background: var(--button-bg);
+            color: var(--button-text);
+            border-color: transparent;
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--text);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            padding-top: 76px;
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+        }
+
+        .hero-media {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(90deg, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.72) 34%, rgba(5, 5, 5, 0.20) 70%, rgba(5, 5, 5, 0.74) 100%),
+                linear-gradient(180deg, rgba(5, 5, 5, 0.20) 0%, rgba(5, 5, 5, 0.90) 100%),
+                url("./images/Miel_Navi_Matt_Oregon.png");
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 900px) 1fr;
+            align-items: end;
+        }
+
+        .hero-copy {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: clamp(54px, 8vw, 100px) 0 58px;
+        }
+
+        .hero-topline {
+            display: inline-block;
+            width: fit-content;
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-title {
+            margin: 30px 0 0;
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 400;
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: 0.9;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            max-width: 9ch;
+        }
+
+        .hero-subtitle {
+            margin: 28px 0 0;
+            max-width: 44rem;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+        }
+
+        .hero-thank-you {
+            margin-top: 28px;
+            width: min(100%, 780px);
+            padding: 28px 30px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.055);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-thank-you strong {
+            display: block;
+            font-size: clamp(1.55rem, 3vw, 2.6rem);
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-thank-you p {
+            margin: 12px 0 0;
+            color: var(--muted);
+            max-width: 54rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.04);
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(244, 241, 234, 0.36);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 34px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            width: min(780px, 100%);
+        }
+
+        .meta-label {
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .meta-value {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            border-top: 1px solid var(--line);
+            padding: 82px 0;
+        }
+
+        .section-inner {
+            width: min(var(--content-width), 100%);
+            margin: 0 auto;
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: minmax(0, 520px) 1fr;
+            gap: 42px;
+            align-items: start;
+            margin-bottom: 38px;
+        }
+
+        .section-label {
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: clamp(2.3rem, 4vw, 4.4rem);
+            line-height: 0.96;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .section-intro {
+            margin: 0;
+            max-width: 42rem;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .copy {
+            max-width: 70rem;
+        }
+
+        .copy p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 1.03rem;
+        }
+
+        .copy .lead {
+            color: var(--text);
+            font-size: clamp(1.4rem, 2.4vw, 2rem);
+            line-height: 1.25;
+            max-width: 46rem;
+        }
+
+        /* THANK YOU */
+
+        .thankyou-card {
+            border: 1px solid var(--line);
+            padding: clamp(30px, 6vw, 68px);
+            text-align: center;
+            background:
+                radial-gradient(circle at top right, rgba(244, 241, 234, 0.08), transparent 34%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
+        }
+
+        .thankyou-card .big {
+            display: block;
+            margin: 0 auto;
+            max-width: 28ch;
+            font-size: clamp(2rem, 4vw, 4rem);
+            line-height: 0.98;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .thankyou-card p {
+            margin: 22px auto 0;
+            max-width: 60rem;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        .thankyou-card .signature {
+            margin-top: 30px;
+            color: var(--text);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .triptych {
+            margin-top: 34px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .triptych-item {
+            padding: 24px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .triptych-item strong {
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .triptych-item span {
+            color: var(--muted);
+        }
+
+        /* CLINICS */
+
+        .clinic-shell {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .clinic-card {
+            padding: clamp(28px, 5vw, 52px);
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(circle at top left, rgba(244, 241, 234, 0.07), transparent 34%),
+                rgba(255, 255, 255, 0.025);
+        }
+
+        .clinic-card h3 {
+            margin: 0 0 16px;
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+        }
+
+        .clinic-card p {
+            color: var(--muted);
+            margin: 0 0 18px;
+        }
+
+        .clinic-list {
+            margin: 0;
+            padding-left: 20px;
+            display: grid;
+            gap: 12px;
+            color: var(--muted);
+        }
+
+        .clinic-cta {
+            padding: clamp(28px, 5vw, 52px);
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .clinic-cta strong {
+            display: block;
+            font-size: clamp(1.7rem, 3vw, 2.8rem);
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+        }
+
+        .clinic-cta p {
+            color: var(--muted);
+            margin: 16px 0 24px;
+        }
+
+        /* VIDEO */
+
+        .video-card {
+            width: min(100%, 760px);
+            margin: 0 auto;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.035);
+            overflow: hidden;
+        }
+
+        .video-embed {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+
+        .video-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .contact-box {
+            padding: 30px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .contact-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 0 0 20px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 0 38px;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (max-width: 1100px) {
+            .container {
+                width: 100%;
+            }
+
+            .hero-inner,
+            .section-head,
+            .clinic-shell,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav {
+                grid-template-columns: 1fr auto;
+                grid-template-areas:
+                    "brand clinic"
+                    "links links";
+                gap: 14px 18px;
+                min-height: auto;
+                padding: 18px 0;
+            }
+
+            .brand {
+                grid-area: brand;
+                justify-self: start;
+            }
+
+            .nav-left {
+                grid-area: links;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .nav-right {
+                grid-area: clinic;
+            }
+
+            .nav-right .nav-link {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-copy {
+                padding: 54px 12px 44px;
+            }
+
+            .hero-title {
+                font-size: clamp(3.2rem, 16vw, 5.8rem);
+                max-width: 7ch;
+            }
+
+            .hero-media {
+                opacity: 0.42;
+            }
+
+            .hero-meta,
+            .triptych {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                max-width: 10ch;
+            }
+
+            .hero-title {
+                max-width: none;
+            }
+
+            .footer-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        /*
+            ============================================================
+            EASY-TO-EDIT SITE SETTINGS
+            ============================================================
+
+            IMPORTANT:
+            Replace clinicUrl below with the URL of your main training /
+            clinic website. Every "Clinic Inquiries" button on this page
+            uses this one setting.
+        */
+
+        const site = {
+            clinicUrl: "#clinics",
+
+            email: "mfrenchy77@gmail.com",
+            phone: "619-408-8954",
+
+            facebookUrl: "https://www.facebook.com/MFrenchy",
+            instagramUrl: "https://www.instagram.com/matt_and_navi/",
+            youtubeUrl: "https://www.youtube.com/@MFrenchy77"
+        };
+    </script>
+
+    <header class="site-header">
+        <div class="container nav">
+
+            <div class="nav-left">
+                <a class="nav-link" href="#story">Our Story</a>
+                <a class="nav-link" href="#thank-you">Thank You</a>
+                <a class="nav-link" href="#clinics">Clinics</a>
+                <a class="nav-link" href="#video">Video</a>
+            </div>
+
+            <div class="brand">Matt & Navarro</div>
+
+            <div class="nav-right">
+                <a class="nav-link" href="#contact">Contact</a>
+                <a class="nav-cta clinic-link" href="#">Clinic Inquiries</a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =========================================================
+             HERO
+             ========================================================= -->
+
+        <section class="hero">
+
+            <div class="hero-media"></div>
+
+            <div class="container hero-inner">
+                <div class="hero-copy">
+
+                    <div class="hero-topline">
+                        Team USA • WAWE World Championship • Spain 2026
+                    </div>
+
+                    <h1 class="hero-title">
+                        Matt<br>
+                        &<br>
+                        Navarro
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        From a wild mustang to the Working Equitation World Championship.
+                        In September 2026, we had the incredible honor of representing the
+                        United States in Jerez de la Frontera, Spain.
+                    </p>
+
+                    <div class="hero-thank-you">
+                        <strong>We lived the dream.</strong>
+
+                        <p>
+                            What once felt almost impossible became real because an extraordinary
+                            community believed in us. To everyone who helped us get there:
+                            thank you. I hope Navarro and I made you proud.
+                        </p>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a class="button button-primary clinic-link" href="#">
+                            Clinic Inquiries
+                        </a>
+
+                        <a class="button button-secondary" href="#thank-you">
+                            A Thank You From Matt
+                        </a>
+                    </div>
+
+                    <div class="social-links" aria-label="Social media links">
+
+                        <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer"
+                            aria-label="Follow Matt French on Facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.45-4.92 8.45-9.94Z" />
+                            </svg>
+                        </a>
+
+                        <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer"
+                            aria-label="Follow Matt and Navarro on Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" />
+                            </svg>
+                        </a>
+
+                        <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer"
+                            aria-label="Subscribe to Matt French on YouTube">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.42-4.81ZM10 15.3V8.7l5.75 3.3L10 15.3Z" />
+                            </svg>
+                        </a>
+
+                    </div>
+
+                    <div class="hero-meta">
+                        <div>
+                            <div class="meta-label">Representing</div>
+                            <div class="meta-value">Team USA</div>
+                        </div>
+
+                        <div>
+                            <div class="meta-label">Championship</div>
+                            <div class="meta-value">WAWE World Championship 2026</div>
+                        </div>
+
+                        <div>
+                            <div class="meta-label">Location</div>
+                            <div class="meta-value">Jerez de la Frontera, Spain</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+             STORY
+             ========================================================= -->
+
+        <section class="section" id="story">
+            <div class="container section-inner">
+
+                <div class="section-head">
+
+                    <div>
+                        <div class="section-label">Our Story</div>
+                        <h2 class="section-title">
+                            From a mustang to the world stage.
+                        </h2>
+                    </div>
+
+                    <p class="section-intro">
+                        A wild-born mustang, ten years of partnership, and a road neither of us
+                        could have imagined when we first found each other.
+                    </p>
+
+                </div>
+
+                <div class="copy">
+
+                    <p class="lead">
+                        Navarro's story began a long way from the arenas of Europe.
+                    </p>
+
+                    <p>
+                        He was born wild in Nevada and eventually made his way to Southern California.
+                        When we found each other in 2016, neither of us had any idea where the road
+                        ahead would lead.
+                    </p>
+
+                    <p>
+                        Since then, we've made movies, worked with military veterans, traveled
+                        thousands of miles, competed across the country, climbed through the levels
+                        of Working Equitation, and eventually earned the opportunity to ride onto
+                        the world stage for Team USA.
+                    </p>
+
+                    <p>
+                        Spain wasn't simply another competition. It was the culmination of years
+                        of partnership, trust, mistakes, breakthroughs, long drives, early mornings,
+                        setbacks, and a stubborn little mustang continually showing me that he was
+                        capable of more than anyone expected.
+                    </p>
+
+                    <p>
+                        Somehow, it still feels like the beginning of the story.
+                    </p>
+
+                </div>
+
+                <div class="triptych">
+
+                    <div class="triptych-item">
+                        <strong>Wild beginnings</strong>
+                        <span>
+                            Navarro began life as a wild mustang in Nevada before eventually
+                            finding his way to Southern California.
+                        </span>
+                    </div>
+
+                    <div class="triptych-item">
+                        <strong>A decade together</strong>
+                        <span>
+                            Our partnership grew through training, competition, film work,
+                            veterans programs, travel, and Working Equitation.
+                        </span>
+                    </div>
+
+                    <div class="triptych-item">
+                        <strong>Team USA</strong>
+                        <span>
+                            In 2026, that road carried us all the way to the WAWE Working
+                            Equitation World Championship in Spain.
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             THANK YOU
+             ========================================================= -->
+
+        <section class="section" id="thank-you">
+            <div class="container section-inner">
+
+                <div class="section-head">
+
+                    <div>
+                        <div class="section-label">To Our Village</div>
+                        <h2 class="section-title">
+                            Thank you for helping us live this dream.
+                        </h2>
+                    </div>
+
+                    <p class="section-intro">
+                        This journey never belonged only to Navarro and me. There was an entire
+                        community behind us every mile of the way.
+                    </p>
+
+                </div>
+
+                <div class="thankyou-card">
+
+                    <strong class="big">
+                        You didn't just help send a horse and rider to Spain.
+                        You came with us.
+                    </strong>
+
+                    <p>
+                        To everyone who donated, shared our story, attended a clinic, bought a
+                        raffle ticket, helped with Navarro, offered advice, opened a barn door,
+                        provided a place to train, sent a message, followed along from home, or
+                        simply told us, “You've got this” — thank you.
+                    </p>
+
+                    <p>
+                        Some of you contributed financially. Some gave products, services, time,
+                        transportation, feed, veterinary care, lodging, expertise, or a helping
+                        hand at exactly the moment we needed it.
+                    </p>
+
+                    <p>
+                        Others followed the journey every day and reminded me that there was an
+                        entire community back home riding into that arena with us.
+                    </p>
+
+                    <p>
+                        There is no way I can adequately thank every person who made this possible.
+                        I will never forget what you did for us.
+                    </p>
+
+                    <p>
+                        I hope Navarro and I made you proud.
+                    </p>
+
+                    <div class="signature">
+                        — Matt & Navarro
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CLINICS
+             ========================================================= -->
+
+        <section class="section" id="clinics">
+            <div class="container section-inner">
+
+                <div class="section-head">
+
+                    <div>
+                        <div class="section-label">Clinics & Training</div>
+                        <h2 class="section-title">
+                            Bring the experience to your barn.
+                        </h2>
+                    </div>
+
+                    <p class="section-intro">
+                        One of the things I brought home from this journey was an even bigger
+                        perspective on training, horsemanship, Working Equitation, and what is
+                        possible when we stop putting artificial limits on our horses.
+                    </p>
+
+                </div>
+
+                <div class="clinic-shell">
+
+                    <div class="clinic-card">
+
+                        <h3>
+                            Working Equitation for every level.
+                        </h3>
+
+                        <p>
+                            I'm available for clinics, lessons, demonstrations, and Working
+                            Equitation training. Clinics can be tailored to the riders and horses
+                            at your facility — from people experiencing Working Equitation for
+                            the first time through advanced competitors working toward the upper
+                            levels.
+                        </p>
+
+                        <ul class="clinic-list">
+                            <li>Working Equitation obstacles and strategy</li>
+                            <li>Ease of Handling</li>
+                            <li>Speed</li>
+                            <li>Dressage for Working Equitation</li>
+                            <li>Building confidence and communication</li>
+                            <li>Developing horses progressively through the levels</li>
+                            <li>Mustang training and horsemanship</li>
+                            <li>Competition preparation</li>
+                            <li>Lessons learned from the road to the World Championship</li>
+                        </ul>
+
+                    </div>
+
+                    <div class="clinic-cta">
+
+                        <strong>
+                            Interested in bringing me to your barn?
+                        </strong>
+
+                        <p>
+                            Use the information here to learn more about clinics, then reach out directly.
+                            I'd love to come work with you.
+                        </p>
+
+                        <a class="button button-primary clinic-link" href="#">
+                            Clinic Information & Inquiries
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIDEO
+             ========================================================= -->
+
+        <section class="section" id="video">
+            <div class="container section-inner">
+
+                <div class="section-head">
+
+                    <div>
+                        <div class="section-label">The Journey</div>
+                        <h2 class="section-title">
+                            Where this chapter began.
+                        </h2>
+                    </div>
+
+                    <p class="section-intro">
+                        The moment I got to tell Navi that somehow, against all odds,
+                        we were going to Spain.
+                    </p>
+
+                </div>
+
+                <div class="video-card">
+                    <div class="video-embed">
+
+                        <iframe
+                            src="https://www.youtube.com/embed/yYHxYO9Kl10"
+                            title="Matt and Navarro - We're Going to Spain"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CONTACT
+             ========================================================= -->
+
+        <section class="section" id="contact">
+            <div class="container section-inner">
+
+                <div class="section-head">
+
+                    <div>
+                        <div class="section-label">Connect</div>
+                        <h2 class="section-title">
+                            Let's keep the story going.
+                        </h2>
+                    </div>
+
+                    <p class="section-intro">
+                        For clinics, training, media inquiries, demonstrations, collaborations,
+                        or questions about Matt and Navarro, reach out anytime.
+                    </p>
+
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-box">
+                        <strong>Clinics & Training</strong>
+
+                        <p>
+                            For clinic information, hosting details, training opportunities,
+                            and scheduling, reach out directly.
+                        </p>
+
+                        <div class="contact-actions">
+                            <a class="button button-primary clinic-link" href="#">
+                                Clinic Inquiries
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <strong>Contact Matt</strong>
+
+                        <p>
+                            For media, event, demonstration, or other inquiries, you're welcome
+                            to contact me directly.
+                        </p>
+
+                        <div class="contact-actions">
+                            <a class="button button-primary" id="emailLink" href="#">
+                                Email Matt
+                            </a>
+
+                            <a class="button button-secondary" id="phoneLink" href="#">
+                                Text Matt
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="container footer-row">
+
+            <div>
+                Matt & Navarro • Team USA • 2026 WAWE World Championship
+            </div>
+
+            <div class="footer-socials" aria-label="Social media links">
+
+                <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer"
+                    aria-label="Follow Matt French on Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.45-4.92 8.45-9.94Z" />
+                    </svg>
+                </a>
+
+                <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer"
+                    aria-label="Follow Matt and Navarro on Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" />
+                    </svg>
+                </a>
+
+                <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer"
+                    aria-label="Subscribe to Matt French on YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.42-4.81ZM10 15.3V8.7l5.75 3.3L10 15.3Z" />
+                    </svg>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        /*
+            ============================================================
+            APPLY SITE SETTINGS
+            ============================================================
+        */
+
+        document.querySelectorAll(".clinic-link").forEach(function (link) {
+            link.href = site.clinicUrl;
+        });
+
+        document.querySelectorAll(".facebook-link").forEach(function (link) {
+            link.href = site.facebookUrl;
+        });
+
+        document.querySelectorAll(".instagram-link").forEach(function (link) {
+            link.href = site.instagramUrl;
+        });
+
+        document.querySelectorAll(".youtube-link").forEach(function (link) {
+            link.href = site.youtubeUrl;
+        });
+
+        document.getElementById("emailLink").href =
+            "mailto:" + site.email + "?subject=" + encodeURIComponent("Matt & Navarro Inquiry");
+
+        document.getElementById("phoneLink").href =
+            "sms:" + site.phone.replace(/[^0-9+]/g, "");
+    </script>
+
+</body>
+
+</html>
