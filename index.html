@@ -1,31 +1,19 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Matt & Navarro | Road to Spain</title>
+    <title>Matt & Navarro | Team USA Working Equitation</title>
 
     <meta name="description"
-        content="Support Matt French and Navarro as they represent Team USA in Working Equitation at the WAWE World Championship in Spain." />
+        content="The story of Matt French and Navarro representing Team USA at the 2026 WAWE Working Equitation World Championship in Jerez de la Frontera, Spain." />
 
     <style>
         @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;700&family=Cinzel+Decorative:wght@400;700&family=Inter:wght@400;500;700;800&display=swap");
-
-        /* =========================
-           BASIC TEXT HELPERS
-           ========================= */
-
-        #storyIntro,
-        #storyBody,
-        #storyNavarro {
-            white-space: pre-line;
-        }
-
-        /* =========================
-           SITE-WIDE VARIABLES
-           ========================= */
 
         :root {
             --bg: #050505;
@@ -51,7 +39,7 @@
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.45;
+            line-height: 1.5;
         }
 
         a {
@@ -65,15 +53,11 @@
         }
 
         .container {
-            padding-left: 24px;
-            padding-right: 24px;
             width: min(var(--max-width), calc(100% - 32px));
             margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px;
         }
-
-        /* =========================
-           FIXED NAVIGATION
-           ========================= */
 
         .site-header {
             position: fixed;
@@ -81,7 +65,7 @@
             left: 0;
             right: 0;
             z-index: 40;
-            background: rgba(5, 5, 5, 0.52);
+            background: rgba(5, 5, 5, 0.58);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
@@ -126,21 +110,46 @@
             white-space: nowrap;
         }
 
-        .nav-cta {
+        .nav-cta,
+        .button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 42px;
-            padding: 0 18px;
             border-radius: 999px;
-            background: var(--button-bg);
-            color: var(--button-text);
             font-weight: 800;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
         }
 
-        /* =========================
-           HERO SECTION
-           ========================= */
+        .nav-cta {
+            min-height: 42px;
+            padding: 0 18px;
+            background: var(--button-bg);
+            color: var(--button-text);
+        }
+
+        .button {
+            min-height: 52px;
+            padding: 0 22px;
+            border: 1px solid var(--line);
+        }
+
+        .button:hover,
+        .nav-cta:hover {
+            transform: translateY(-1px);
+        }
+
+        .button-primary {
+            background: var(--button-bg);
+            color: var(--button-text);
+            border-color: transparent;
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--text);
+        }
+
+        /* HERO */
 
         .hero {
             position: relative;
@@ -156,12 +165,11 @@
             inset: 0;
             background-image:
                 linear-gradient(90deg, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.72) 34%, rgba(5, 5, 5, 0.20) 70%, rgba(5, 5, 5, 0.74) 100%),
-                linear-gradient(180deg, rgba(5, 5, 5, 0.24) 0%, rgba(5, 5, 5, 0.88) 100%),
+                linear-gradient(180deg, rgba(5, 5, 5, 0.20) 0%, rgba(5, 5, 5, 0.90) 100%),
                 url("./images/Miel_Navi_Matt_Oregon.png");
             background-position: center center;
             background-size: cover;
             background-repeat: no-repeat;
-            opacity: 1;
         }
 
         .hero-inner {
@@ -169,7 +177,7 @@
             z-index: 1;
             width: 100%;
             display: grid;
-            grid-template-columns: minmax(0, 860px) 1fr;
+            grid-template-columns: minmax(0, 900px) 1fr;
             align-items: end;
         }
 
@@ -178,11 +186,10 @@
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: clamp(42px, 8vw, 96px) 0 54px;
+            padding: clamp(54px, 8vw, 100px) 0 58px;
         }
 
         .hero-topline {
-            text-align: center;
             display: inline-block;
             width: fit-content;
             padding: 10px 14px;
@@ -197,113 +204,44 @@
         }
 
         .hero-title {
-            padding: 50px 0 0;
-            margin: 22px 0 0;
+            margin: 30px 0 0;
             font-family: "Cinzel Decorative", serif;
             font-weight: 400;
-            font-size: clamp(4rem, 11vw, 9.5rem);
+            font-size: clamp(4rem, 10vw, 9rem);
             line-height: 0.9;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.02em;
             text-transform: uppercase;
-            max-width: 8.5ch;
+            max-width: 9ch;
         }
 
         .hero-subtitle {
-            margin: 24px 0 0;
-            max-width: 38rem;
+            margin: 28px 0 0;
+            max-width: 44rem;
             color: var(--muted);
-            font-size: 1.08rem;
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
         }
 
-        /* =========================
-           COUNTDOWN
-           ========================= */
-
-        .countdown-simple {
+        .hero-thank-you {
             margin-top: 28px;
-            width: min(100%, 760px);
-            min-height: 120px;
-            padding: 22px 28px;
+            width: min(100%, 780px);
+            padding: 28px 30px;
             border: 1px solid var(--line);
             background: rgba(255, 255, 255, 0.055);
             backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 22px;
-            text-align: center;
         }
 
-        .countdown-days {
+        .hero-thank-you strong {
             display: block;
-            font-size: clamp(3.5rem, 8vw, 6.8rem);
-            line-height: 0.9;
-            font-weight: 800;
-            letter-spacing: -0.08em;
-        }
-
-        .countdown-text {
-            display: block;
-            color: var(--text);
-            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-size: clamp(1.55rem, 3vw, 2.6rem);
             line-height: 1.05;
-            font-weight: 800;
-            letter-spacing: 0.08em;
             text-transform: uppercase;
-            max-width: 16rem;
-            text-align: left;
+            letter-spacing: -0.03em;
         }
 
-        .countdown-note {
-            margin-top: 10px;
+        .hero-thank-you p {
+            margin: 12px 0 0;
             color: var(--muted);
-            font-size: 0.94rem;
-        }
-
-        .progress-wrap.hero-progress {
-            width: min(100%, 760px);
-            margin-top: 18px;
-            padding: 20px 28px 28px;
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.045);
-            backdrop-filter: blur(10px);
-        }
-
-        .hero-progress .progress-amount {
-            font-size: clamp(2.5rem, 5vw, 4.8rem);
-        }
-
-        .hero-progress-row {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 18px;
-            align-items: end;
-        }
-
-        .donor-count-display {
-            text-align: right;
-        }
-
-        .donor-count-number {
-            display: block;
-            font-size: clamp(2rem, 4vw, 4rem);
-            line-height: 0.95;
-            font-weight: 800;
-            letter-spacing: -0.06em;
-        }
-
-        .donor-count-label {
-            display: block;
-            margin-top: 8px;
-            color: var(--muted);
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .budget-grid-single {
-            grid-template-columns: 1fr;
+            max-width: 54rem;
         }
 
         .hero-actions {
@@ -313,38 +251,11 @@
             margin-top: 28px;
         }
 
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 52px;
-            padding: 0 20px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            font-weight: 800;
-            transition: transform 0.18s ease, background 0.18s ease;
-        }
-
-        .button:hover {
-            transform: translateY(-1px);
-        }
-
-        .button-primary {
-            background: var(--button-bg);
-            color: var(--button-text);
-            border-color: transparent;
-        }
-
-        .button-secondary {
-            background: transparent;
-            color: var(--text);
-        }
-
         .social-links {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 20px;
+            margin-top: 22px;
         }
 
         .social-link {
@@ -379,7 +290,7 @@
             margin-top: 34px;
             padding-top: 18px;
             border-top: 1px solid var(--line);
-            width: min(760px, 100%);
+            width: min(780px, 100%);
         }
 
         .meta-label {
@@ -396,13 +307,11 @@
             font-weight: 700;
         }
 
-        /* =========================
-           GENERAL SECTIONS
-           ========================= */
+        /* SECTIONS */
 
         .section {
             border-top: 1px solid var(--line);
-            padding: 72px 0;
+            padding: 82px 0;
         }
 
         .section-inner {
@@ -413,9 +322,9 @@
         .section-head {
             display: grid;
             grid-template-columns: minmax(0, 520px) 1fr;
-            gap: 28px;
+            gap: 42px;
             align-items: start;
-            margin-bottom: 32px;
+            margin-bottom: 38px;
         }
 
         .section-label {
@@ -429,7 +338,7 @@
 
         .section-title {
             margin: 0;
-            font-size: clamp(2.2rem, 4vw, 4.2rem);
+            font-size: clamp(2.3rem, 4vw, 4.4rem);
             line-height: 0.96;
             letter-spacing: -0.05em;
             text-transform: uppercase;
@@ -437,207 +346,148 @@
 
         .section-intro {
             margin: 0;
-            max-width: 38rem;
+            max-width: 42rem;
             color: var(--muted);
-            font-size: 1rem;
+            font-size: 1.05rem;
         }
 
-        .story-grid,
-        .support-grid,
-        .contact-grid,
-        .budget-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 26px;
-        }
-
-        .copy p,
-        .copy li,
-        .support-note,
-        .contact-copy,
-        .footer-note,
-        .list-note {
-            color: var(--muted);
+        .copy {
+            max-width: 70rem;
         }
 
         .copy p {
-            margin: 0 0 16px;
-            max-width: 44rem;
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 1.03rem;
         }
 
-        /* =========================
-   STORY COMMUNITY CARD
-   ========================= */
+        .copy .lead {
+            color: var(--text);
+            font-size: clamp(1.4rem, 2.4vw, 2rem);
+            line-height: 1.25;
+            max-width: 46rem;
+        }
 
-        .quote-block {
+        /* THANK YOU */
+
+        .thankyou-card {
             border: 1px solid var(--line);
-            overflow: hidden;
+            padding: clamp(30px, 6vw, 68px);
+            text-align: center;
             background:
                 radial-gradient(circle at top right, rgba(244, 241, 234, 0.08), transparent 34%),
                 linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
         }
 
-        .quote-copy {
-            width: 100%;
-            padding: clamp(28px, 5vw, 56px);
-            text-align: center;
-        }
-
-        .quote-copy strong {
+        .thankyou-card .big {
             display: block;
-            margin: 0 auto 14px;
-            max-width: 24ch;
-            font-size: clamp(1.8rem, 3vw, 3rem);
-            line-height: 0.95;
+            margin: 0 auto;
+            max-width: 28ch;
+            font-size: clamp(2rem, 4vw, 4rem);
+            line-height: 0.98;
             letter-spacing: -0.05em;
             text-transform: uppercase;
         }
 
-        .quote-copy .support-note {
-            margin-left: auto;
-            margin-right: auto;
+        .thankyou-card p {
+            margin: 22px auto 0;
+            max-width: 60rem;
+            color: var(--muted);
+            font-size: 1.08rem;
         }
 
-        .quote-copy .support-note {
-            max-width: 58rem;
-            font-size: 1.02rem;
+        .thankyou-card .signature {
+            margin-top: 30px;
+            color: var(--text);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
 
-        .quote-list {
-            margin: 28px 0 0;
-            padding: 24px 0 0;
-            list-style: none;
-            border-top: 1px solid var(--line);
+        .triptych {
+            margin-top: 34px;
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
         }
 
-        .quote-list li {
-            color: var(--muted);
-            font-size: 0.95rem;
-            line-height: 1.45;
-        }
-
-        @media (max-width: 760px) {
-            .quote-list {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-        }
-
-        /* =========================
-   STORY LAYOUT OVERRIDE
-   =========================
-   Keeps the story text and community card from getting squeezed
-   into skinny side-by-side columns on large screens.
-*/
-
-        #story .story-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 36px;
-        }
-
-        #story .copy {
-            max-width: 70rem;
-        }
-
-        #story .quote-block {
-            max-width: 100%;
-        }
-
-        #story .quote-copy strong {
-            max-width: 26ch;
-        }
-
-        #story .quote-copy .support-note {
-            max-width: 62rem;
-        }
-
-        #story .quote-list {
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        }
-
-        /* =========================
-           BUDGET + PROGRESS
-           ========================= */
-
-        .budget-list,
-        .simple-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .budget-item,
-        .simple-item {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 18px;
-            padding: 16px 0;
-            border-top: 1px solid var(--line);
-        }
-
-        .budget-item:first-child,
-        .simple-item:first-child {
-            border-top: none;
-            padding-top: 0;
-        }
-
-        .budget-item strong,
-        .simple-item strong {
-            display: block;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            font-size: 0.96rem;
-            letter-spacing: 0.01em;
-        }
-
-        .budget-amount {
-            font-weight: 800;
-            white-space: nowrap;
-        }
-
-        .progress-wrap {
-            padding-top: 2px;
-        }
-
-        .progress-amount {
-            margin: 0;
-            font-size: clamp(3rem, 6vw, 5.2rem);
-            line-height: 0.95;
-            letter-spacing: -0.06em;
-            text-transform: uppercase;
-        }
-
-        .progress-caption {
-            margin-top: 10px;
-            color: var(--muted);
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 14px;
-            margin: 24px 0 12px;
-            border-radius: 999px;
-            overflow: hidden;
+        .triptych-item {
+            padding: 24px;
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.025);
         }
 
-        .progress-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #f4f1ea, #ceb897);
-            transition: width 0.6s ease;
+        .triptych-item strong {
+            display: block;
+            margin-bottom: 8px;
+            text-transform: uppercase;
         }
 
-        /* =========================
-           VIDEO SECTION
-           ========================= */
+        .triptych-item span {
+            color: var(--muted);
+        }
+
+        /* CLINICS */
+
+        .clinic-shell {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .clinic-card {
+            padding: clamp(28px, 5vw, 52px);
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(circle at top left, rgba(244, 241, 234, 0.07), transparent 34%),
+                rgba(255, 255, 255, 0.025);
+        }
+
+        .clinic-card h3 {
+            margin: 0 0 16px;
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+        }
+
+        .clinic-card p {
+            color: var(--muted);
+            margin: 0 0 18px;
+        }
+
+        .clinic-list {
+            margin: 0;
+            padding-left: 20px;
+            display: grid;
+            gap: 12px;
+            color: var(--muted);
+        }
+
+        .clinic-cta {
+            padding: clamp(28px, 5vw, 52px);
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .clinic-cta strong {
+            display: block;
+            font-size: clamp(1.7rem, 3vw, 2.8rem);
+            line-height: 1.05;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+        }
+
+        .clinic-cta p {
+            color: var(--muted);
+            margin: 16px 0 24px;
+        }
+
+        /* VIDEO */
 
         .video-card {
-            width: min(100%, 420px);
+            width: min(100%, 760px);
             margin: 0 auto;
             border: 1px solid var(--line);
             background: rgba(255, 255, 255, 0.035);
@@ -646,7 +496,7 @@
 
         .video-embed {
             width: 100%;
-            aspect-ratio: 9 / 16;
+            aspect-ratio: 16 / 9;
             background: #000;
         }
 
@@ -657,91 +507,36 @@
             display: block;
         }
 
-        /* =========================
-           DONATION WALL
-           =========================
-           This is the public list of donations.
+        /* CONTACT */
 
-           It only shows:
-           - Date
-           - Name
-           - Amount
-
-           To add, remove, or edit donations, change the campaign.donations
-           list near the top of the body.
-        */
-        /* =========================
-           DONATION WALL
-           =========================
-           This is the public list of donations.
-
-           It groups repeat donors together, adds their donations,
-           and shows their donation dates underneath their name.
-        */
-
-        .donation-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            border-top: 1px solid var(--line);
-        }
-
-        .donation-item {
+        .contact-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 8px 18px;
-            align-items: baseline;
-            padding: 16px 0;
-            border-bottom: 1px solid var(--line);
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
         }
 
-        .donation-item-featured {
-            padding: 18px;
-            margin: 10px 0;
-            border: 1px solid rgba(244, 241, 234, 0.28);
-            background: rgba(255, 255, 255, 0.045);
+        .contact-box {
+            padding: 30px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.025);
         }
 
-        .donation-name {
-            font-weight: 800;
-            min-width: 0;
+        .contact-box strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            text-transform: uppercase;
         }
 
-        .donation-amount {
-            font-weight: 800;
-            white-space: nowrap;
-            text-align: right;
-        }
-
-        .donation-date {
-            grid-column: 1 / -1;
+        .contact-box p {
             color: var(--muted);
-            font-size: 0.86rem;
-            line-height: 1.35;
+            margin: 0 0 20px;
         }
-
-        .donation-count {
-            color: var(--text);
-            font-weight: 700;
-        }
-
-        /* =========================
-           CONTACT + FOOTER
-           ========================= */
 
         .contact-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 24px;
-        }
-
-        .checklist {
-            margin: 0;
-            padding-left: 18px;
-            display: grid;
-            gap: 12px;
-            color: var(--muted);
         }
 
         .footer {
@@ -764,23 +559,15 @@
             gap: 10px;
         }
 
-        /* =========================
-           TABLET / SMALL LAPTOP
-           ========================= */
-
         @media (max-width: 1100px) {
             .container {
                 width: 100%;
-                padding-left: 24px;
-                padding-right: 24px;
             }
 
             .hero-inner,
             .section-head,
-            .story-grid,
-            .support-grid,
-            .contact-grid,
-            .budget-grid {
+            .clinic-shell,
+            .contact-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -789,55 +576,12 @@
             }
         }
 
-        /* =========================
-           MOBILE / TABLET NAV + HERO
-           ========================= */
-
         @media (max-width: 900px) {
-            .countdown-simple {
-                flex-direction: column;
-                gap: 10px;
-                min-height: 0;
-                padding: 20px;
-            }
-
-            .countdown-text {
-                text-align: center;
-            }
-
-            .countdown {
-                grid-template-columns: repeat(2, auto);
-            }
-
-            .countdown-card {
-                min-width: 104px;
-            }
-
-            .hero-progress-row {
-                grid-template-columns: 1fr;
-            }
-
-            .donor-count-display {
-                text-align: left;
-            }
-
-            .container {
-                width: 100%;
-                padding-left: 12px;
-                padding-right: 12px;
-            }
-
-            .section-inner {
-                width: 100%;
-            }
-
             .nav {
-                display: grid;
                 grid-template-columns: 1fr auto;
                 grid-template-areas:
-                    "brand donate"
+                    "brand clinic"
                     "links links";
-                align-items: center;
                 gap: 14px 18px;
                 min-height: auto;
                 padding: 18px 0;
@@ -846,392 +590,104 @@
             .brand {
                 grid-area: brand;
                 justify-self: start;
-                align-self: center;
-                order: unset;
             }
 
             .nav-left {
                 grid-area: links;
-                display: flex;
                 flex-wrap: wrap;
-                justify-content: flex-start;
-                gap: 20px;
-                width: 100%;
+                gap: 18px;
             }
 
             .nav-right {
-                grid-area: donate;
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                width: auto;
-                gap: 12px;
+                grid-area: clinic;
             }
 
             .nav-right .nav-link {
                 display: none;
             }
 
-            .nav-cta {
-                min-height: 40px;
-                padding: 0 16px;
-            }
-
             .hero {
                 min-height: auto;
             }
 
-            .hero-inner {
-                grid-template-columns: 1fr;
-            }
-
             .hero-copy {
-                min-height: auto;
-                padding: 40px 12px 40px;
+                padding: 54px 12px 44px;
             }
 
             .hero-title {
                 font-size: clamp(3.2rem, 16vw, 5.8rem);
-                max-width: 6ch;
-                line-height: 0.95;
-            }
-
-            .hero-subtitle {
-                max-width: 24rem;
-                font-size: 1rem;
-            }
-
-            .hero-meta {
-                grid-template-columns: 1fr;
-                width: 100%;
-                gap: 12px;
+                max-width: 7ch;
             }
 
             .hero-media {
-                opacity: 0.35;
+                opacity: 0.42;
             }
 
-            .section-title {
-                max-width: 9ch;
+            .hero-meta,
+            .triptych {
+                grid-template-columns: 1fr;
             }
         }
 
-        /* =========================
-           SMALL PHONE
-           ========================= */
-
         @media (max-width: 760px) {
             .container {
-                width: 100%;
                 padding-left: 12px;
                 padding-right: 12px;
             }
 
-            .hero-title {
-                font-size: clamp(3.1rem, 17vw, 5.2rem);
-                max-width: none;
-            }
-
-            .budget-item,
-            .simple-item {
-                grid-template-columns: 1fr;
-            }
-
-            .donation-item {
-                grid-template-columns: 1fr auto;
-                gap: 6px 14px;
-            }
-
-            .donation-date {
-                grid-column: 1 / -1;
-            }
-
             .section {
-                padding: 58px 0;
+                padding: 60px 0;
+            }
+
+            .section-title {
+                max-width: 10ch;
+            }
+
+            .hero-title {
+                max-width: none;
             }
 
             .footer-row {
                 flex-direction: column;
-                align-items: start;
+                align-items: flex-start;
             }
         }
     </style>
 </head>
 
 <body>
+
     <script>
         /*
-            =========================
-            CAMPAIGN DATA
-            =========================
+            ============================================================
+            EASY-TO-EDIT SITE SETTINGS
+            ============================================================
 
-            This is the main section you update.
-
-            To update the fundraising total:
-            - Do NOT manually change the progress bar.
-            - Do NOT manually change the amount raised in the HTML.
-            - Add or edit donation lines inside campaign.donations.
-            - The website calculates the total automatically.
-
-            Donation format:
-            { date: "YYYY-MM-DD", name: "Donor Name", amount: 100 }
-
-            Keep dates in YYYY-MM-DD format because they sort cleanly.
+            IMPORTANT:
+            Replace clinicUrl below with the URL of your main training /
+            clinic website. Every "Clinic Inquiries" button on this page
+            uses this one setting.
         */
 
-        const campaign = {
-            pageTitle: "Matt & Navarro | Road to Spain",
-            statusBadge: "Team USA • WAWE World Championship • Spain 2026",
-            headlineLines: ["Matt", "&", "Navarro", "to Spain"],
-            subtitle: "Matt French and Navarro have been selected to represent Team USA at the WAWE World Championship in Spain. Donations help cover horse transport, international travel, required paperwork, and competition expenses.",
+        const site = {
+            clinicUrl: "https://YOUR-CLINIC-WEBSITE.com",
 
-            goalAmount: 50000,
+            email: "mfrenchy77@gmail.com",
+            phone: "619-408-8954",
 
-            showDate: "2026-09-08T00:00:00+02:00",
-            showDateLabel: "WAWE World Championship • Sept 8–13, 2026",
-            showLocation: "Jerez de la Frontera, Spain",
-
-            donations: [
-                { date: "2026-05-14", name: "Janai Brown", amount: 100 },
-                { date: "2026-05-14", name: "Thomas Marshall", amount: 100 },
-                { date: "2026-05-14", name: "Patricia Rainville", amount: 200 },
-                { date: "2026-05-14", name: "Cassidy Cooper", amount: 30 },
-                { date: "2026-05-14", name: "Ann Alfama", amount: 100 },
-                { date: "2026-05-14", name: "Cathy Nelson", amount: 75 },
-                { date: "2026-05-14", name: "Raquel Potts", amount: 50 },
-                { date: "2026-05-14", name: "Alexa Maine", amount: 100 },
-                { date: "2026-05-14", name: "Debbie Simons", amount: 1000 },
-                { date: "2026-05-14", name: "Kathy Cheney", amount: 100 },
-                { date: "2026-05-14", name: "Debbie Johnson", amount: 100 },
-                { date: "2026-05-14", name: "Diane Granander", amount: 1000 },
-                { date: "2026-05-14", name: "Simone Aguilar", amount: 150 },
-                { date: "2026-05-14", name: "Scott & April Farrell", amount: 1000 },
-                { date: "2026-05-14", name: "Jennifer Pittsley", amount: 100 },
-                { date: "2026-05-14", name: "Jesus & Tammy Vazquez", amount: 100 },
-                { date: "2026-05-14", name: "Cheryl Quast", amount: 100 },
-                { date: "2026-05-14", name: "Steve Hill", amount: 300 },
-                { date: "2026-05-14", name: "Lisa Andregg", amount: 50 },
-                { date: "2026-05-15", name: "Christina Hull", amount: 15 },
-                { date: "2026-05-15", name: "Tracey & Mary Lou Brown", amount: 300 },
-                { date: "2026-05-15", name: "Melissa Midzor", amount: 100 },
-                { date: "2026-05-15", name: "Eva Bennett", amount: 50 },
-                { date: "2026-05-15", name: "Anonymous", amount: 1000 },
-                { date: "2026-05-15", name: "Jennifer Hershon", amount: 50 },
-                { date: "2026-05-15", name: "Chris Andrus", amount: 100 },
-                { date: "2026-05-16", name: "Kathleen Forder", amount: 200 },
-                { date: "2026-05-16", name: "Stevie Nemec", amount: 200 },
-                { date: "2026-05-16", name: "Deena Lynch", amount: 200 },
-                { date: "2026-05-16", name: "Anonymous", amount: 60 },
-                { date: "2026-05-16", name: "Rachael Keish", amount: 100 },
-                { date: "2026-05-16", name: "Karen Coppock", amount: 40 },
-                { date: "2026-05-16", name: "Amber Espinoza", amount: 100 },
-                { date: "2026-05-16", name: "Karen Reiter", amount: 100 },
-                { date: "2026-05-16", name: "Peggy Reiter", amount: 25 },
-                { date: "2026-05-16", name: "Dawn Swensson", amount: 100 },
-                { date: "2026-05-16", name: "Janice Kall", amount: 100 },
-                { date: "2026-05-16", name: "Elaine Colter", amount: 40 },
-                { date: "2026-05-16", name: "Kathryn Mack-Burton", amount: 50 },
-                { date: "2026-05-16", name: "Leslie Baker", amount: 25 },
-                { date: "2026-05-16", name: "Terry Macky", amount: 50 },
-                { date: "2026-05-17", name: "Jim & Debbie Keais", amount: 1000 },
-                { date: "2026-05-17", name: "Megan Houlihan", amount: 100 },
-                { date: "2026-05-18", name: "Amanda Thompson", amount: 200 },
-                { date: "2026-05-18", name: "Christine Castiglioni", amount: 100 },
-                { date: "2026-05-18", name: "Chesna Kimek", amount: 100 },
-                { date: "2026-05-18", name: "Elaine Heidtbink", amount: 50 },
-                { date: "2026-05-18", name: "Sally Dietz", amount: 200 },
-                { date: "2026-05-19", name: "Karen Morrison", amount: 100 },
-                { date: "2026-05-19", name: "Mary Garcia", amount: 200 },
-                { date: "2026-05-19", name: "Kathleen Pryor", amount: 100 },
-                { date: "2026-05-19", name: "Linda Boyd", amount: 200 },
-                { date: "2026-05-19", name: "Anonymous", amount: 3000 },
-                { date: "2026-05-21", name: "Barbara Bernadin", amount: 300 },
-                { date: "2026-05-21", name: "Jean-Pierre Clamme", amount: 250 },
-                { date: "2026-05-21", name: "Loreen Mattis", amount: 500 },
-                { date: "2026-05-22", name: "Nancy Cardillo", amount: 100 },
-                { date: "2026-05-22", name: "Laurie Curran", amount: 1000 },
-                { date: "2026-05-22", name: "Don & Julia Wendt", amount: 500 },
-                { date: "2026-05-22", name: "Ginget Dietzman", amount: 500 },
-                { date: "2026-05-26", name: "Rebecca Ann Brasher", amount: 100 },
-                { date: "2026-05-26", name: "Diana Adams", amount: 100 },
-                { date: "2026-05-28", name: "Tori Peck", amount: 100 },
-                { date: "2026-05-30", name: "Darlene Arledge", amount: 200 },
-                { date: "2026-05-30", name: "Paula Bentley (Ebleen)", amount: 200 },
-                { date: "2026-06-01", name: "Brandy Sorbie", amount: 150 },
-                { date: "2026-06-03", name: "Colleen Shipkowski", amount: 100 },
-                { date: "2026-06-06", name: "Kathleen Simmons (Mom)", amount: 4000 },
-                { date: "2026-06-06", name: "Rick Cieri", amount: 2000 },
-                { date: "2026-06-07", name: "Sarah Eaton", amount: 500 },
-                { date: "2026-06-08", name: "Lexi Wheeler", amount: 1000 },
-                { date: "2026-06-08", name: "Andrea Best", amount: 200 },
-                { date: "2026-06-11", name: "Larry Williamson & Deanna Giller", amount: 400 },
-                { date: "2026-06-10", name: "Kari Saccomanno", amount: 100 },
-                { date: "2026-06-10", name: "Renee May", amount: 100 },
-                { date: "2026-06-08", name: "William Pommering", amount: 200 },
-                { date: "2026-06-10", name: "Bill Olson", amount: 100 },
-                { date: "2026-06-13", name: "Anonymous", amount: 2000 },
-                { date: "2026-06-16", name: "Shannon Scott", amount: 300 },
-                { date: "2026-06-17", name: "Carol Rice", amount: 100 },
-                { date: "2026-06-17", name: "Maury Freitas", amount: 300 },
-                { date: "2026-06-21", name: "Jonelle Shmoldas", amount: 500 },
-                { date: "2026-06-24", name: "Prescott Valley Arizona clinic", amount: 1000 },
-                { date: "2026-06-27", name: "Shelby Hume", amount: 40 },
-                { date: "2026-07-04", name: "Marcella Kiline-Green", amount: 50 },
-                { date: "2026-07-07", name: "Richelle LaFond", amount: 100 },
-                { date: "2026-06-25", name: "Diana Merville", amount: 100 },
-                { date: "2026-07-04", name: "Denise Lawton", amount: 50 },
-                { date: "2026-06-26", name: "Kate Desser", amount: 300 },
-                { date: "2026-06-27", name: "Andrus Family", amount: 500 },
-                { date: "2026-07-02", name: "Bonnie Bowers", amount: 350 },
-                { date: "2026-07-04", name: "Sonya Foley", amount: 150 },
-                { date: "2026-07-04", name: "Dena Nelson", amount: 100 },
-                { date: "2026-07-04", name: "Bobbi Tenereillo", amount: 1000 },
-                { date: "2026-07-04", name: "Thomas Daniel", amount: 500 },
-                { date: "2026-07-04", name: "Danica James", amount: 100 },
-                { date: "2026-07-04", name: "Marie Bartlett", amount: 50 },
-                { date: "2026-07-05", name: "Deana Sommerville", amount: 100 },
-                { date: "2026-07-05", name: "Larissa Napier", amount: 25 },
-                { date: "2026-07-06", name: "San Diego Saddlery", amount: 1515 },
-                { date: "2026-07-02", name: "Cristin Kastner Farney", amount: 25 },
-                { date: "2026-06-24", name: "Judy Mackenzie", amount: 100 },
-                { date: "2026-07-09", name: "Chivalry Today", amount: 500 },
-                { date: "2026-07-09", name: "Alethia Saladino", amount: 133 },
-                { date: "2026-07-11", name: "Kathy Henderson", amount: 200 },
-                { date: "2026-07-11", name: "Shuang Li Fine Art", amount: 1000 },
-                { date: "2026-07-13", name: "James French", amount: 1369 },
-                { date: "2026-07-13", name: "Phyllis Laderman", amount: 250 },
-                { date: "2026-07-13", name: "Judy Fritz", amount: 500 },
-                { date: "2026-07-16", name: "Margit Deerman", amount: 200 },
-                { date: "2026-07-17", name: "Don and Julia Wendt", amount: 500 },
-                { date: "2026-07-17", name: "Maury Freitas", amount: 400 },
-                { date: "2026-07-17", name: "Corinne Daniel", amount: 600 },
-                { date: "2026-07-22", name: "Christine Castiglione", amount: 400 },
-                { date: "2026-07-23", name: "Julie Steele", amount: 200 },
-                { date: "2026-07-23", name: "Pamela Villereale", amount: 100 },
-                { date: "2026-07-23", name: "Elaine Heidbrink", amount: 50 },
-                { date: "2026-07-24", name: "Melessa Harmon", amount: 50 },
-                { date: "2026-07-24", name: "Lisa Thomas", amount: 150 },
-                { date: "2026-07-24", name: "Yesenia Rios", amount: 100 },
-                { date: "2026-07-24", name: "Laurel Manning", amount: 250 },
-                { date: "2026-07-25", name: "Lauren Veta", amount: 200 },
-                { date: "2026-07-23", name: "Mariko Williams", amount: 100 },
-                { date: "2026-07-23", name: "Erin Windsor", amount: 500 },
-                { date: "2026-07-25", name: "Peggy Reiter", amount: 70 },
-                { date: "2026-07-25", name: "Barbara MacLachlan", amount: 50 },
-                { date: "2026-07-25", name: "Connie Patterson", amount: 50 },
-                { date: "2026-07-27", name: "Jesus & Tammy Vazquez", amount: 200 },
-                { date: "2026-07-27", name: "Lisa Thompson", amount: 200 },
-                { date: "2026-07-27", name: "Jill Mahdessian", amount: 125 },
-                { date: "2026-07-28", name: "Caprice Epps", amount: 25 },
-                { date: "2026-07-22", name: "Anonymous", amount: 50 },
-                { date: "2026-07-27", name: "Mary Garcia", amount: 100 },
-                { date: "2026-07-27", name: "Teresa Brier Tompkins", amount: 50 },
-                { date: "2026-07-28", name: "Kimberly Muller", amount: 100 },
-                { date: "2026-07-28", name: "Diana Adams", amount: 100 },
-                { date: "2026-08-01", name: "Cathy MacDonald", amount: 71 },
-                { date: "2026-08-04", name: "Suzanne Abraham", amount: 200 },
-                { date: "2026-08-04", name: "Erin Kahle", amount: 25 },
-                { date: "2026-08-05", name: "Lynn Field-Karsh", amount: 300 },
-                { date: "2026-07-31", name: "Anonymous", amount: 300 },
-                { date: "2026-08-04", name: "Stonehedge Stables", amount: 900. },
-                { date: "2026-07-31", name: "Emile Paiement", amount: 100 },
-                { date: "2026-08-01", name: "Tammie Wheatley DiMarzo", amount: 100 },
-                { date: "2026-08-03", name: "Nicole Chastain Price", amount: 100 },
-                { date: "2026-08-03", name: "Sabrina Miller", amount: 55 },
-                { date: "2026-08-03", name: "Molly Franklin-Voglepohl", amount: 25 },
-                { date: "2026-08-06", name: "Alethia Saladino", amount: 133.22 },
-                { date: "2026-07-30", name: "Bridget Brewer", amount: 500 },
-                { date: "2026-08-03", name: "Patsy VanDyke", amount: 180 },
-                { date: "2026-08-02", name: "Rita Pultz", amount: 25 },
-                { date: "2026-07-28", name: "Anonymous", amount: 100 },
-                { date: "2026-08-07", name: "Ingrid Mourey", amount: 100 },
-                { date: "2026-08-10", name: "Kate Malone", amount: 150 },
-                { date: "2026-08-10", name: "Roberta Coons", amount: 50 },
-                { date: "2026-08-24", name: "Desirae Mcardle", amount: 100 }
-
-            ],
-
-            gofundmeUrl: "https://gofund.me/c61f4be72",
-            venmoUrl: "https://venmo.com/Frenchy77",
             facebookUrl: "https://www.facebook.com/MFrenchy",
             instagramUrl: "https://www.instagram.com/matt_and_navi/",
-            youtubeUrl: "https://www.youtube.com/@MFrenchy77",
-
-            sponsorEmail: "mfrenchy77@gmail.com",
-            sponsorshipPhone: "619-408-8954",
-
-            storyIntro: `Matt French and Navarro have been selected to represent the United States at the 2026 WAWE World Championship in Jerez de la Frontera, Spain.
-
-This is a historic moment for American Working Equitation, but for Matt and Navarro, it is also the result of years of ordinary work done with extraordinary patience: daily training, long drives, setbacks, breakthroughs, trust, and partnership.
-
-Navarro is a rescued reservation mustang who came from humble beginnings. Over time, he became far more than a competition horse. He became Matt’s partner, teammate, teacher, and the horse who made this road possible.
-
-Now the challenge is getting them there. International competition with a horse requires major logistics: horse transport, veterinary paperwork, required testing, travel, stabling, feed, bedding, and on-the-ground support in Europe.
-
-What has made this campaign special is that it has not been carried by big corporate sponsors. It has been carried by people. Friends. Family. Students. Clients. Horse people. A community that believes in this horse, this partnership, and this chance to represent Team USA on the world stage.`,
-            storyBody: "",
-
-            storyNavarro: "Every donation, every share, and every message of encouragement helps move Matt and Navarro one step closer to Spain. This is no longer just a fundraising campaign. It is a community standing behind a horse-and-rider team on the road to the World Championship.",
-            budgetItems: [
-                {
-                    title: "Horse shipping and international transport",
-                    description: "Air transport, freight handling, customs coordination, and horse travel logistics from the U.S. to Spain.",
-                    amount: "$24,000"
-                },
-                {
-                    title: "Veterinary paperwork, testing, permits, quarantine",
-                    description: "Required exams, health documents, testing, import-export paperwork, and quarantine-related expenses.",
-                    amount: "$7,000"
-                },
-                {
-                    title: "Rider and support travel",
-                    description: "Flights, baggage, airport transfers, and essential travel for Matt and necessary support.",
-                    amount: "$6,500"
-                },
-                {
-                    title: "Lodging, local transportation, meals",
-                    description: "Hotel stays, local transportation, meals, and basic day-to-day expenses while in Spain.",
-                    amount: "$5,000"
-                },
-                {
-                    title: "Competition and horse-care expenses",
-                    description: "Entry fees, stabling, bedding, feed, supplies, and event-related horse care.",
-                    amount: "$4,500"
-                },
-                {
-                    title: "Preparation and emergency reserve",
-                    description: "Final preparation, equipment needs, unexpected travel changes, and emergency cushion.",
-                    amount: "$3,000"
-                }
-            ],
-
-            givingTiers: [
-                {
-                    name: "Donate if you can",
-                    detail: "Every contribution helps with the real cost of getting a horse-and-rider team to Spain."
-                },
-                {
-                    name: "Share the campaign",
-                    detail: "Sharing the website, GoFundMe, or social posts helps the story reach people who may want to support the journey."
-                },
-                {
-                    name: "Follow the road to Spain",
-                    detail: "Following on social media helps build momentum as training, travel planning, and championship prep continue."
-                },
-                {
-                    name: "Send encouragement",
-                    detail: "Messages, comments, and support from the horse community mean a lot as the trip gets closer."
-                }
-            ]
+            youtubeUrl: "https://www.youtube.com/@MFrenchy77"
         };
     </script>
 
     <header class="site-header">
         <div class="container nav">
+
             <div class="nav-left">
-                <a class="nav-link" href="#story">Story</a>
-                <a class="nav-link" href="#budget">Budget</a>
-                <a class="nav-link" href="#support">Support</a>
+                <a class="nav-link" href="#story">Our Story</a>
+                <a class="nav-link" href="#thank-you">Thank You</a>
+                <a class="nav-link" href="#clinics">Clinics</a>
                 <a class="nav-link" href="#video">Video</a>
             </div>
 
@@ -1239,56 +695,64 @@ What has made this campaign special is that it has not been carried by big corpo
 
             <div class="nav-right">
                 <a class="nav-link" href="#contact">Contact</a>
-                <a class="nav-cta" href="#donate">Donate</a>
+                <a class="nav-cta clinic-link" href="#">Clinic Inquiries</a>
             </div>
+
         </div>
     </header>
 
     <main>
+
+        <!-- =========================================================
+             HERO
+             ========================================================= -->
+
         <section class="hero">
+
             <div class="hero-media"></div>
 
             <div class="container hero-inner">
                 <div class="hero-copy">
-                    <div class="hero-topline" id="statusBadge"></div>
-                    <h1 class="hero-title" id="heroTitle"></h1>
-                    <p class="hero-subtitle" id="heroSubtitle"></p>
-                    <div class="countdown-simple" aria-label="Countdown to the WAWE World Championship">
-                        <span class="countdown-days" id="countdownDays">0</span>
-                        <span class="countdown-text">Days until World Championship</span>
+
+                    <div class="hero-topline">
+                        Team USA • WAWE World Championship • Spain 2026
                     </div>
 
-                    <div class="countdown-note">
-                        <span id="showDateLabel"></span> • <span id="showLocation"></span>
+                    <h1 class="hero-title">
+                        Matt<br>
+                        &<br>
+                        Navarro
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        From a wild mustang to the Working Equitation World Championship.
+                        In September 2026, we had the incredible honor of representing the
+                        United States in Jerez de la Frontera, Spain.
+                    </p>
+
+                    <div class="hero-thank-you">
+                        <strong>We lived the dream.</strong>
+
+                        <p>
+                            What once felt almost impossible became real because an extraordinary
+                            community believed in us. To everyone who helped us get there:
+                            thank you. I hope Navarro and I made you proud.
+                        </p>
                     </div>
-                    <div class="progress-wrap hero-progress">
-                        <div class="hero-progress-row">
-                            <div>
-                                <p class="progress-amount" id="amountRaised">$0</p>
-                                <div class="progress-caption" id="goalAmountText">Raised toward $50,000 goal</div>
-                            </div>
 
-                            <div class="donor-count-display">
-                                <span class="donor-count-number" id="donorCount">0</span>
-                                <span class="donor-count-label">Community donors</span>
-                            </div>
-                        </div>
+                    <div class="hero-actions">
+                        <a class="button button-primary clinic-link" href="#">
+                            Clinic Inquiries
+                        </a>
 
-                        <div class="progress-bar" aria-label="Fundraising progress">
-                            <div class="progress-fill" id="progressFill"></div>
-                        </div>
-
-                        <div class="list-note" id="progressPercent">0% funded</div>
-                    </div>
-                    <div class="hero-actions" id="donate">
-                        <a class="button button-primary" id="venmoButton" href="#" target="_blank"
-                            rel="noreferrer">Contribute on Venmo</a>
-                        <a class="button button-secondary" id="gofundmeButton" href="#" target="_blank"
-                            rel="noreferrer">Donate on GoFundMe</a>
+                        <a class="button button-secondary" href="#thank-you">
+                            A Thank You From Matt
+                        </a>
                     </div>
 
                     <div class="social-links" aria-label="Social media links">
-                        <a class="social-link" id="facebookLinkHero" href="#" target="_blank" rel="noreferrer"
+
+                        <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer"
                             aria-label="Follow Matt French on Facebook">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path
@@ -1296,7 +760,7 @@ What has made this campaign special is that it has not been carried by big corpo
                             </svg>
                         </a>
 
-                        <a class="social-link" id="instagramLinkHero" href="#" target="_blank" rel="noreferrer"
+                        <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer"
                             aria-label="Follow Matt and Navarro on Instagram">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path
@@ -1304,198 +768,383 @@ What has made this campaign special is that it has not been carried by big corpo
                             </svg>
                         </a>
 
-                        <a class="social-link" id="youtubeLinkHero" href="#" target="_blank" rel="noreferrer"
+                        <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer"
                             aria-label="Subscribe to Matt French on YouTube">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path
                                     d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.42-4.81ZM10 15.3V8.7l5.75 3.3L10 15.3Z" />
                             </svg>
                         </a>
+
                     </div>
 
                     <div class="hero-meta">
                         <div>
-                            <div class="meta-label">Campaign</div>
-                            <div class="meta-value">Official fundraising campaign</div>
+                            <div class="meta-label">Representing</div>
+                            <div class="meta-value">Team USA</div>
                         </div>
+
                         <div>
-                            <div class="meta-label">Goal</div>
-                            <div class="meta-value" id="heroGoal">$50,000 fundraising goal</div>
+                            <div class="meta-label">Championship</div>
+                            <div class="meta-value">WAWE World Championship 2026</div>
                         </div>
+
                         <div>
-                            <div class="meta-label">Purpose</div>
-                            <div class="meta-value">Support Matt & Navi on Team USA's road to Spain</div>
+                            <div class="meta-label">Location</div>
+                            <div class="meta-value">Jerez de la Frontera, Spain</div>
                         </div>
                     </div>
+
                 </div>
             </div>
+
         </section>
 
+        <!-- =========================================================
+             STORY
+             ========================================================= -->
 
         <section class="section" id="story">
             <div class="container section-inner">
+
                 <div class="section-head">
+
                     <div>
-                        <div class="section-label">The story</div>
-                        <h2 class="section-title">A community driven road to Spain</h2>
-                        <p class="section-intro">
-                            Matt French and Navarro are heading to Jerez to represent Team USA in Working Equitation.
-                            This campaign is being carried by friends, family, and the horse
-                            community.
-                        </p>
+                        <div class="section-label">Our Story</div>
+                        <h2 class="section-title">
+                            From a mustang to the world stage.
+                        </h2>
                     </div>
 
-                    <div class="story-grid">
-                        <div class="copy">
-                            <p id="storyIntro"></p>
-                            <p id="storyBody"></p>
-                            <p id="storyNavarro"></p>
-                        </div>
-
-                        <div class="quote-block">
-                            <div class="quote-copy">
-                                <strong>This journey is being driven by a village.</strong>
-                                <div class="support-note">
-                                    Every donation, share, message, and bit of encouragement helps Matt and Navarro make
-                                    the trip to Spain and compete on the world stage.
-                                </div>
-
-                                <ul class="quote-list">
-                                    <li>First U.S. team to compete at the Working Equitation World Championship</li>
-                                    <li>San Diego-based horse-and-rider team</li>
-                                    <li>Supporting international transport, horse care, and travel logistics</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-        </section>
-
-        <section class="section" id="budget">
-            <div class="container section-inner">
-                <div class="section-head">
-                    <div>
-                        <div class="section-label">Budget</div>
-                        <h2 class="section-title">A transparent $50,000 first goal.</h2>
-                    </div>
                     <p class="section-intro">
-                        This first fundraising goal is focused on the most immediate costs of getting Matt and Navarro
-                        to Spain safely, prepared, and ready to represent Team USA.
+                        A wild-born mustang, ten years of partnership, and a road neither of us
+                        could have imagined when we first found each other.
                     </p>
+
                 </div>
 
-                <div class="budget-grid budget-grid-single">
-                    <div>
-                        <ul class="budget-list" id="budgetList"></ul>
-                    </div>
+                <div class="copy">
+
+                    <p class="lead">
+                        Navarro's story began a long way from the arenas of Europe.
+                    </p>
+
+                    <p>
+                        He was born wild in Nevada and eventually made his way to Southern California.
+                        When we found each other in 2016, neither of us had any idea where the road
+                        ahead would lead.
+                    </p>
+
+                    <p>
+                        Since then, we've made movies, worked with military veterans, traveled
+                        thousands of miles, competed across the country, climbed through the levels
+                        of Working Equitation, and eventually earned the opportunity to ride onto
+                        the world stage for Team USA.
+                    </p>
+
+                    <p>
+                        Spain wasn't simply another competition. It was the culmination of years
+                        of partnership, trust, mistakes, breakthroughs, long drives, early mornings,
+                        setbacks, and a stubborn little mustang continually showing me that he was
+                        capable of more than anyone expected.
+                    </p>
+
+                    <p>
+                        Somehow, it still feels like the beginning of the story.
+                    </p>
+
                 </div>
+
+                <div class="triptych">
+
+                    <div class="triptych-item">
+                        <strong>Wild beginnings</strong>
+                        <span>
+                            Navarro began life as a wild mustang in Nevada before eventually
+                            finding his way to Southern California.
+                        </span>
+                    </div>
+
+                    <div class="triptych-item">
+                        <strong>A decade together</strong>
+                        <span>
+                            Our partnership grew through training, competition, film work,
+                            veterans programs, travel, and Working Equitation.
+                        </span>
+                    </div>
+
+                    <div class="triptych-item">
+                        <strong>Team USA</strong>
+                        <span>
+                            In 2026, that road carried us all the way to the WAWE Working
+                            Equitation World Championship in Spain.
+                        </span>
+                    </div>
+
+                </div>
+
             </div>
         </section>
 
-        <section class="section" id="support">
+        <!-- =========================================================
+             THANK YOU
+             ========================================================= -->
+
+        <section class="section" id="thank-you">
             <div class="container section-inner">
+
                 <div class="section-head">
+
                     <div>
-                        <div class="section-label">Support</div>
-                        <h2 class="section-title">Supporters making this possible.</h2>
+                        <div class="section-label">To Our Village</div>
+                        <h2 class="section-title">
+                            Thank you for helping us live this dream.
+                        </h2>
                     </div>
+
                     <p class="section-intro">
-                        This campaign has been carried by friends, family and the horse community.
-                        Every donation, share, message, and bit of encouragement helps Matt and Navarro get one step
-                        closer to Spain.
+                        This journey never belonged only to Navarro and me. There was an entire
+                        community behind us every mile of the way.
                     </p>
+
                 </div>
 
-                <div class="support-grid">
-                    <div>
-                        <!--
-                            Public donation wall.
-                            This is filled automatically from campaign.donations.
-                            It shows only date, name, and amount.
-                        -->
-                        <ul class="donation-list" id="donationList"></ul>
+                <div class="thankyou-card">
+
+                    <strong class="big">
+                        You didn't just help send a horse and rider to Spain.
+                        You came with us.
+                    </strong>
+
+                    <p>
+                        To everyone who donated, shared our story, attended a clinic, bought a
+                        raffle ticket, helped with Navarro, offered advice, opened a barn door,
+                        provided a place to train, sent a message, followed along from home, or
+                        simply told us, “You've got this” — thank you.
+                    </p>
+
+                    <p>
+                        Some of you contributed financially. Some gave products, services, time,
+                        transportation, feed, veterinary care, lodging, expertise, or a helping
+                        hand at exactly the moment we needed it.
+                    </p>
+
+                    <p>
+                        Others followed the journey every day and reminded me that there was an
+                        entire community back home riding into that arena with us.
+                    </p>
+
+                    <p>
+                        There is no way I can adequately thank every person who made this possible.
+                        I will never forget what you did for us.
+                    </p>
+
+                    <p>
+                        I hope Navarro and I made you proud.
+                    </p>
+
+                    <div class="signature">
+                        — Matt & Navarro
                     </div>
 
-                    <div>
-                        <!--
-                            Giving tiers stay separate from the public donation wall.
-                            These are general examples for future supporters.
-                        -->
-                        <ul class="simple-list" id="tierList"></ul>
-                    </div>
                 </div>
+
             </div>
         </section>
 
-        <section class="section" id="contact">
+        <!-- =========================================================
+             CLINICS
+             ========================================================= -->
+
+        <section class="section" id="clinics">
             <div class="container section-inner">
+
                 <div class="section-head">
+
                     <div>
-                        <div class="section-label">Contact</div>
-                        <h2 class="section-title">Want to help or connect?</h2>
-                        <p class="section-intro">
-                            For questions, media inquiries, community support, or help connecting Matt and Navarro with
-                            people who may want to follow the journey, reach out directly.
-                        </p>
+                        <div class="section-label">Clinics & Training</div>
+                        <h2 class="section-title">
+                            Bring the experience to your barn.
+                        </h2>
                     </div>
 
-                    <div class="contact-grid">
-                        <div>
-                            <div class="contact-copy">
-                                Have a question, want to help, or know someone who should hear about the campaign?
-                                Use the buttons below to reach out directly.
-                            </div>
+                    <p class="section-intro">
+                        One of the things I brought home from this journey was an even bigger
+                        perspective on training, horsemanship, Working Equitation, and what is
+                        possible when we stop putting artificial limits on our horses.
+                    </p>
 
-                            <div class="contact-actions">
-                                <a class="button button-primary" id="emailLink" href="#">Email Matt</a>
-                                <a class="button button-secondary" id="phoneLink" href="#">Text Matt</a>
-                            </div>
-                        </div>
-
-                        <div>
-                            <ol class="checklist">
-                                <li>Donate through GoFundMe or Venmo</li>
-                                <li>Share the campaign with friends, clients, barn families, and horse lovers</li>
-                                <li>Send a note of encouragement as the trip gets closer</li>
-                                <li>Help spread the word about Matt and Navarro’s road to Spain</li>
-                            </ol>
-                        </div>
-                    </div>
                 </div>
+
+                <div class="clinic-shell">
+
+                    <div class="clinic-card">
+
+                        <h3>
+                            Working Equitation for every level.
+                        </h3>
+
+                        <p>
+                            I'm available for clinics, lessons, demonstrations, and Working
+                            Equitation training. Clinics can be tailored to the riders and horses
+                            at your facility — from people experiencing Working Equitation for
+                            the first time through advanced competitors working toward the upper
+                            levels.
+                        </p>
+
+                        <ul class="clinic-list">
+                            <li>Working Equitation obstacles and strategy</li>
+                            <li>Ease of Handling</li>
+                            <li>Speed</li>
+                            <li>Dressage for Working Equitation</li>
+                            <li>Building confidence and communication</li>
+                            <li>Developing horses progressively through the levels</li>
+                            <li>Mustang training and horsemanship</li>
+                            <li>Competition preparation</li>
+                            <li>Lessons learned from the road to the World Championship</li>
+                        </ul>
+
+                    </div>
+
+                    <div class="clinic-cta">
+
+                        <strong>
+                            Interested in bringing me to your barn?
+                        </strong>
+
+                        <p>
+                            Visit my training website for clinic information and inquiries.
+                            I'd love to come work with you.
+                        </p>
+
+                        <a class="button button-primary clinic-link" href="#">
+                            Clinic Information & Inquiries
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
         </section>
+
+        <!-- =========================================================
+             VIDEO
+             ========================================================= -->
 
         <section class="section" id="video">
             <div class="container section-inner">
+
                 <div class="section-head">
+
                     <div>
-                        <div class="section-label">Videos</div>
-                        <h2 class="section-title">We're going to Spain.</h2>
+                        <div class="section-label">The Journey</div>
+                        <h2 class="section-title">
+                            Where this chapter began.
+                        </h2>
                     </div>
 
                     <p class="section-intro">
-                        Breaking the news to Navi.
+                        The moment I got to tell Navi that somehow, against all odds,
+                        we were going to Spain.
                     </p>
+
                 </div>
 
                 <div class="video-card">
                     <div class="video-embed">
-                        <iframe src="https://www.youtube.com/embed/yYHxYO9Kl10" title="Matt and Navarro Road to Spain"
+
+                        <iframe
+                            src="https://www.youtube.com/embed/yYHxYO9Kl10"
+                            title="Matt and Navarro - We're Going to Spain"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
                         </iframe>
+
                     </div>
                 </div>
+
             </div>
         </section>
+
+        <!-- =========================================================
+             CONTACT
+             ========================================================= -->
+
+        <section class="section" id="contact">
+            <div class="container section-inner">
+
+                <div class="section-head">
+
+                    <div>
+                        <div class="section-label">Connect</div>
+                        <h2 class="section-title">
+                            Let's keep the story going.
+                        </h2>
+                    </div>
+
+                    <p class="section-intro">
+                        For clinics, training, media inquiries, demonstrations, collaborations,
+                        or questions about Matt and Navarro, reach out anytime.
+                    </p>
+
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-box">
+                        <strong>Clinics & Training</strong>
+
+                        <p>
+                            For clinic information, hosting details, training opportunities,
+                            and scheduling, visit my main training website.
+                        </p>
+
+                        <div class="contact-actions">
+                            <a class="button button-primary clinic-link" href="#">
+                                Clinic Inquiries
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <strong>Contact Matt</strong>
+
+                        <p>
+                            For media, event, demonstration, or other inquiries, you're welcome
+                            to contact me directly.
+                        </p>
+
+                        <div class="contact-actions">
+                            <a class="button button-primary" id="emailLink" href="#">
+                                Email Matt
+                            </a>
+
+                            <a class="button button-secondary" id="phoneLink" href="#">
+                                Text Matt
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <footer class="footer">
+
         <div class="container footer-row">
-            <div>Matt & Navarro • Road to Spain</div>
+
+            <div>
+                Matt & Navarro • Team USA • 2026 WAWE World Championship
+            </div>
 
             <div class="footer-socials" aria-label="Social media links">
-                <a class="social-link" id="facebookLinkFooter" href="#" target="_blank" rel="noreferrer"
+
+                <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer"
                     aria-label="Follow Matt French on Facebook">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -1503,7 +1152,7 @@ What has made this campaign special is that it has not been carried by big corpo
                     </svg>
                 </a>
 
-                <a class="social-link" id="instagramLinkFooter" href="#" target="_blank" rel="noreferrer"
+                <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer"
                     aria-label="Follow Matt and Navarro on Instagram">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -1511,347 +1160,57 @@ What has made this campaign special is that it has not been carried by big corpo
                     </svg>
                 </a>
 
-                <a class="social-link" id="youtubeLinkFooter" href="#" target="_blank" rel="noreferrer"
+                <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer"
                     aria-label="Subscribe to Matt French on YouTube">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.42-4.81ZM10 15.3V8.7l5.75 3.3L10 15.3Z" />
                     </svg>
                 </a>
+
             </div>
 
-            <div class="footer-note">© <span id="year"></span> Matt French</div>
         </div>
+
     </footer>
 
     <script>
         /*
-            =========================
-            WEBSITE RENDERING SCRIPT
-            =========================
-
-            This fills in the changing pieces of the page:
-            - page title
-            - hero text
-            - donation buttons
-            - social links
-            - budget list
-            - total raised
-            - progress bar
-            - public donation wall
-            - giving tiers
-            - contact links
-
-            Important:
-            The amount raised is calculated from campaign.donations.
-            You should not manually type the total raised anywhere else.
+            ============================================================
+            APPLY SITE SETTINGS
+            ============================================================
         */
 
-        function formatCurrency(amount) {
-            /*
-                Shows whole-dollar amounts like:
-                $100
+        document.querySelectorAll(".clinic-link").forEach(function (link) {
+            link.href = site.clinicUrl;
+        });
 
-                Also supports cents if needed:
-                $0.05
-            */
-            const hasCents = Math.round((amount % 1) * 100) !== 0;
+        document.querySelectorAll(".facebook-link").forEach(function (link) {
+            link.href = site.facebookUrl;
+        });
 
-            return new Intl.NumberFormat("en-US", {
-                style: "currency",
-                currency: "USD",
-                minimumFractionDigits: hasCents ? 2 : 0,
-                maximumFractionDigits: hasCents ? 2 : 0
-            }).format(amount);
-        }
+        document.querySelectorAll(".instagram-link").forEach(function (link) {
+            link.href = site.instagramUrl;
+        });
 
-        function formatDisplayDate(dateString) {
-            /*
-                campaign.donations uses YYYY-MM-DD.
-                This turns it into a display date like:
-                5/14/2026
-            */
-            const date = new Date(dateString + "T00:00:00");
+        document.querySelectorAll(".youtube-link").forEach(function (link) {
+            link.href = site.youtubeUrl;
+        });
 
-            return new Intl.DateTimeFormat("en-US", {
-                month: "numeric",
-                day: "numeric",
-                year: "numeric"
-            }).format(date);
-        }
+        document.getElementById("emailLink").href =
+            "mailto:" + site.email + "?subject=" + encodeURIComponent("Matt & Navarro Inquiry");
 
-        function normalizeDonorName(name, index) {
-            /*
-                This creates a hidden matching key for donor names.
-
-                It helps combine names that are probably the same person, like:
-                - Don & Julia Wendt
-                - Don and Julia Wendt
-
-                Anonymous donations are intentionally NOT combined because
-                multiple anonymous donations may be different people.
-            */
-            const cleanedName = name.trim().replace(/\s+/g, " ");
-            const lowerName = cleanedName.toLowerCase();
-
-            if (lowerName.startsWith("anonymous")) {
-                return "anonymous-" + index;
-            }
-
-            return lowerName
-                .replace(/&/g, " and ")
-                .replace(/[.,']/g, "")
-                .replace(/\s+/g, " ")
-                .trim();
-        }
-
-        function getGroupedDonations() {
-            /*
-                Keeps campaign.donations as the full donation history,
-                but groups matching donor names for the public donor wall.
-
-                This means repeat donors appear once with a combined total.
-            */
-            const groups = new Map();
-
-            campaign.donations.forEach(function (donation, index) {
-                const cleanedName = donation.name.trim().replace(/\s+/g, " ");
-                const key = normalizeDonorName(cleanedName, index);
-
-                if (!groups.has(key)) {
-                    groups.set(key, {
-                        name: cleanedName,
-                        amount: 0,
-                        donations: []
-                    });
-                }
-
-                const group = groups.get(key);
-
-                group.amount += donation.amount;
-                group.donations.push({
-                    date: donation.date,
-                    amount: donation.amount
-                });
-            });
-
-            return Array.from(groups.values()).map(function (group) {
-                group.donations.sort(function (a, b) {
-                    return new Date(a.date) - new Date(b.date);
-                });
-
-                return group;
-            });
-        }
-
-        function formatDonationDateSummary(donations) {
-            /*
-                Shows dates clearly.
-
-                Examples:
-                One donation:
-                6/17/2026
-
-                Two donations on same date:
-                6/17/2026 × 2 donations
-
-                Donations on different dates:
-                5/22/2026, 6/17/2026
-            */
-            const dateCounts = new Map();
-
-            donations.forEach(function (donation) {
-                if (!dateCounts.has(donation.date)) {
-                    dateCounts.set(donation.date, 0);
-                }
-
-                dateCounts.set(donation.date, dateCounts.get(donation.date) + 1);
-            });
-
-            const dateParts = Array.from(dateCounts.entries()).map(function ([date, count]) {
-                const displayDate = formatDisplayDate(date);
-
-                if (count > 1) {
-                    return displayDate + " × " + count;
-                }
-
-                return displayDate;
-            });
-
-            const donationWord = donations.length === 1 ? "donation" : "donations";
-
-            return dateParts.join(", ") + " • <span class=\"donation-count\">" + donations.length + " " + donationWord + "</span>";
-        }
-
-        function getTotalRaised() {
-            /*
-                Adds all donations together.
-
-                This replaces the old amountRaised field.
-                Add a new donation to campaign.donations and the site total updates.
-            */
-            return campaign.donations.reduce(function (total, donation) {
-                return total + donation.amount;
-            }, 0);
-        }
-        function getDonorCount() {
-            /*
-                Counts grouped donors, not raw donation rows.
-
-                Repeat donors count once.
-                Anonymous donations remain separate because they may be different people.
-            */
-            return getGroupedDonations().length;
-        }
-
-        function updateCountdown() {
-            /*
-                Calculates the number of days until the WAWE World Championship.
-
-                The target date lives in campaign.showDate.
-                Change that one value if the championship date ever changes.
-            */
-            const targetTime = new Date(campaign.showDate).getTime();
-            const now = Date.now();
-            const distance = targetTime - now;
-
-            const daysRemaining = distance > 0
-                ? Math.ceil(distance / (1000 * 60 * 60 * 24))
-                : 0;
-
-            document.getElementById("countdownDays").textContent = daysRemaining;
-        }
-
-        function renderCampaign() {
-            const amountRaised = getTotalRaised();
-
-            document.title = campaign.pageTitle;
-
-            document.getElementById("statusBadge").textContent = campaign.statusBadge;
-            document.getElementById("heroTitle").innerHTML = campaign.headlineLines.join("<br>");
-            document.getElementById("heroSubtitle").textContent = campaign.subtitle;
-            document.getElementById("showDateLabel").textContent = campaign.showDateLabel;
-            document.getElementById("showLocation").textContent = campaign.showLocation;
-            updateCountdown();
-            document.getElementById("heroGoal").textContent = formatCurrency(campaign.goalAmount) + " fundraising goal";
-
-
-            document.getElementById("storyIntro").textContent = campaign.storyIntro;
-            document.getElementById("storyBody").textContent = campaign.storyBody || "";
-            document.getElementById("storyNavarro").textContent = campaign.storyNavarro;
-
-            document.getElementById("gofundmeButton").href = campaign.gofundmeUrl;
-            document.getElementById("venmoButton").href = campaign.venmoUrl;
-
-            document.getElementById("facebookLinkHero").href = campaign.facebookUrl;
-            document.getElementById("instagramLinkHero").href = campaign.instagramUrl;
-            document.getElementById("youtubeLinkHero").href = campaign.youtubeUrl;
-
-            document.getElementById("facebookLinkFooter").href = campaign.facebookUrl;
-            document.getElementById("instagramLinkFooter").href = campaign.instagramUrl;
-            document.getElementById("youtubeLinkFooter").href = campaign.youtubeUrl;
-
-            /*
-                Progress display.
-
-                pct = true fundraising percentage.
-                visiblePct = gives the bar a tiny visible sliver once fundraising starts.
-            */
-            document.getElementById("amountRaised").textContent = formatCurrency(amountRaised);
-            document.getElementById("goalAmountText").textContent =
-                "Raised toward " + formatCurrency(campaign.goalAmount) + " goal";
-
-            const pct = campaign.goalAmount > 0
-                ? Math.min((amountRaised / campaign.goalAmount) * 100, 100)
-                : 0;
-
-            const visiblePct = amountRaised > 0 ? Math.max(pct, 1) : 0;
-
-            document.getElementById("progressFill").style.width = visiblePct + "%";
-            document.getElementById("progressPercent").textContent =
-                pct > 0 && pct < 1 ? "<1% funded" : Math.round(pct) + "% funded";
-            document.getElementById("donorCount").textContent = getDonorCount();
-
-            /*
-                Budget list.
-            */
-            document.getElementById("budgetList").innerHTML = campaign.budgetItems.map(function (item) {
-                return '<li class="budget-item"><div><strong>'
-                    + item.title
-                    + '</strong><div class="list-note">'
-                    + item.description
-                    + '</div></div><div class="budget-amount">'
-                    + item.amount
-                    + '</div></li>';
-            }).join("");
-
-            /*
-                Public donation wall.
-
-                Shows only:
-                - date
-                - name
-                - amount
-
-                Current sort:
-                Highest donation first.
-
-                To sort newest donation first instead, replace:
-                return b.amount - a.amount;
-
-                with:
-                return new Date(b.date) - new Date(a.date);
-            */
-            const publicDonations = getGroupedDonations()
-                .sort(function (a, b) {
-                    if (b.amount !== a.amount) {
-                        return b.amount - a.amount;
-                    }
-
-                    const aLatestDonation = a.donations[a.donations.length - 1];
-                    const bLatestDonation = b.donations[b.donations.length - 1];
-
-                    return new Date(bLatestDonation.date) - new Date(aLatestDonation.date);
-                });
-
-            document.getElementById("donationList").innerHTML = publicDonations.map(function (donation) {
-                const featuredClass = donation.amount >= 1000 ? " donation-item-featured" : "";
-
-                return '<li class="donation-item'
-                    + featuredClass
-                    + '"><div class="donation-name">'
-                    + donation.name
-                    + '</div><div class="donation-amount">'
-                    + formatCurrency(donation.amount)
-                    + '</div><div class="donation-date">'
-                    + formatDonationDateSummary(donation.donations)
-                    + '</div></li>';
-            }).join("");
-            /*
-                Giving tiers.
-            */
-            document.getElementById("tierList").innerHTML = campaign.givingTiers.map(function (item) {
-                return '<li class="simple-item"><div><strong>'
-                    + item.name
-                    + '</strong><div class="list-note">'
-                    + item.detail
-                    + '</div></div></li>';
-            }).join("");
-
-            const emailLink = document.getElementById("emailLink");
-            emailLink.href = "mailto:" + campaign.sponsorEmail;
-            emailLink.textContent = campaign.sponsorEmail;
-
-            const cleanPhone = campaign.sponsorshipPhone.replace(/[^0-9]/g, "");
-            const phoneLink = document.getElementById("phoneLink");
-            phoneLink.href = "sms:" + cleanPhone;
-            phoneLink.textContent = campaign.sponsorshipPhone;
-
-            document.getElementById("year").textContent = new Date().getFullYear();
-        }
-        renderCampaign();
-        setInterval(updateCountdown, 60 * 1000);
+        document.getElementById("phoneLink").href =
+            "sms:" + site.phone.replace(/[^0-9+]/g, "");
     </script>
+
 </body>
 
 </html>
+'''
+
+out = Path("/mnt/data/mattandnavarro_post_championship.html")
+out.write_text(html, encoding="utf-8")
+
+print(f"Created: {out}")
+print(f"Size: {out.stat().st_size:,} bytes")
