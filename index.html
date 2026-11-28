@@ -5,23 +5,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Matt & Navarro | Team USA Working Equitation</title>
+    <title>Matt &amp; Navarro | Working Equitation Clinics &amp; Training</title>
 
     <meta name="description"
-        content="The story of Matt French and Navarro representing Team USA at the 2026 WAWE Working Equitation World Championship in Jerez de la Frontera, Spain." />
+        content="Matt French and Navarro — Team USA Working Equitation. Clinics, training, 2026–2027 clinic schedule, and open booking dates." />
 
     <style>
-        @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;700&family=Cinzel+Decorative:wght@400;700&family=Inter:wght@400;500;700;800&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap");
 
         :root {
             --bg: #050505;
+            --surface: rgba(255, 255, 255, 0.03);
+            --surface-strong: rgba(255, 255, 255, 0.055);
             --text: #f4f1ea;
             --muted: rgba(244, 241, 234, 0.68);
-            --line: rgba(244, 241, 234, 0.14);
+            --subtle: rgba(244, 241, 234, 0.44);
+            --accent: #c9b48a;
+            --accent-dim: rgba(201, 180, 138, 0.28);
+            --accent-bg: rgba(201, 180, 138, 0.1);
+            --line: rgba(244, 241, 234, 0.12);
             --button-bg: #f4f1ea;
             --button-text: #111111;
-            --max-width: 1360px;
-            --content-width: 1180px;
+            --max-width: 1320px;
+            --content-width: 1160px;
         }
 
         * {
@@ -37,7 +43,8 @@
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
         }
 
         a {
@@ -53,9 +60,11 @@
         .container {
             width: min(var(--max-width), calc(100% - 32px));
             margin: 0 auto;
-            padding-left: 24px;
-            padding-right: 24px;
+            padding-left: 20px;
+            padding-right: 20px;
         }
+
+        /* HEADER */
 
         .site-header {
             position: fixed;
@@ -63,27 +72,28 @@
             left: 0;
             right: 0;
             z-index: 40;
-            background: rgba(5, 5, 5, 0.58);
+            background: rgba(5, 5, 5, 0.72);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .nav {
-            min-height: 76px;
+            min-height: 72px;
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
         }
 
         .nav-left,
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 18px;
-            font-size: 0.82rem;
+            gap: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.09em;
         }
 
         .nav-right {
@@ -101,7 +111,7 @@
 
         .brand {
             justify-self: center;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 800;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -114,20 +124,25 @@
             align-items: center;
             justify-content: center;
             border-radius: 999px;
-            font-weight: 800;
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+            cursor: pointer;
         }
 
         .nav-cta {
-            min-height: 42px;
+            min-height: 38px;
             padding: 0 18px;
             background: var(--button-bg);
             color: var(--button-text);
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
         }
 
         .button {
-            min-height: 52px;
-            padding: 0 22px;
+            min-height: 48px;
+            padding: 0 24px;
             border: 1px solid var(--line);
         }
 
@@ -143,16 +158,21 @@
         }
 
         .button-secondary {
-            background: transparent;
+            background: rgba(5, 5, 5, 0.45);
             color: var(--text);
+        }
+
+        .button-secondary:hover {
+            border-color: rgba(244, 241, 234, 0.35);
+            background: rgba(255, 255, 255, 0.06);
         }
 
         /* HERO */
 
         .hero {
             position: relative;
-            min-height: 100vh;
-            padding-top: 76px;
+            min-height: 92vh;
+            padding-top: 72px;
             display: flex;
             align-items: stretch;
             overflow: hidden;
@@ -162,10 +182,10 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(90deg, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.72) 34%, rgba(5, 5, 5, 0.20) 70%, rgba(5, 5, 5, 0.74) 100%),
-                linear-gradient(180deg, rgba(5, 5, 5, 0.20) 0%, rgba(5, 5, 5, 0.90) 100%),
-                url("./images/Navi_USA.jpg");
-            background-position: center center;
+                linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.76) 38%, rgba(5, 5, 5, 0.25) 72%, rgba(5, 5, 5, 0.55) 100%),
+                linear-gradient(180deg, rgba(5, 5, 5, 0.35) 0%, rgba(5, 5, 5, 0.15) 45%, rgba(5, 5, 5, 0.94) 100%),
+                url("./images/Miel_Navi_Matt_Oregon.png");
+            background-position: center 22%;
             background-size: cover;
             background-repeat: no-repeat;
         }
@@ -174,91 +194,63 @@
             position: relative;
             z-index: 1;
             width: 100%;
-            display: grid;
-            grid-template-columns: minmax(0, 900px) 1fr;
-            align-items: end;
+            display: flex;
+            align-items: flex-end;
         }
 
         .hero-copy {
-            min-height: calc(100vh - 76px);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: clamp(54px, 8vw, 100px) 0 58px;
+            width: min(760px, 100%);
+            padding: clamp(64px, 10vw, 112px) 0 56px;
         }
 
-        .hero-topline {
+        .eyebrow {
             display: inline-block;
-            width: fit-content;
-            padding: 10px 14px;
-            border: 1px solid var(--line);
+            padding: 8px 14px;
+            border: 1px solid var(--accent-dim);
             border-radius: 999px;
-            color: var(--muted);
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
+            color: var(--accent);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(5, 5, 5, 0.55);
         }
 
         .hero-title {
-            margin: 30px 0 0;
+            margin: 26px 0 0;
             font-family: "Cinzel Decorative", serif;
             font-weight: 400;
-            font-size: clamp(4rem, 10vw, 9rem);
-            line-height: 0.9;
+            font-size: clamp(3.4rem, 8.5vw, 6.8rem);
+            line-height: 0.94;
             letter-spacing: 0.02em;
             text-transform: uppercase;
-            max-width: 9ch;
         }
 
         .hero-subtitle {
-            margin: 28px 0 0;
-            max-width: 44rem;
+            margin: 22px 0 0;
+            max-width: 38rem;
             color: var(--muted);
-            font-size: clamp(1.05rem, 2vw, 1.3rem);
-        }
-
-        .hero-thank-you {
-            margin-top: 28px;
-            width: min(100%, 780px);
-            padding: 28px 30px;
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.055);
-            backdrop-filter: blur(10px);
-        }
-
-        .hero-thank-you strong {
-            display: block;
-            font-size: clamp(1.55rem, 3vw, 2.6rem);
-            line-height: 1.05;
-            text-transform: uppercase;
-            letter-spacing: -0.03em;
-        }
-
-        .hero-thank-you p {
-            margin: 12px 0 0;
-            color: var(--muted);
-            max-width: 54rem;
+            font-size: clamp(1rem, 1.7vw, 1.18rem);
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 12px;
             margin-top: 28px;
         }
 
         .social-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 22px;
+            align-items: center;
+            gap: 10px;
+            margin-left: 6px;
         }
 
         .social-link {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -276,40 +268,41 @@
         }
 
         .social-link svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             fill: currentColor;
         }
 
-        .hero-meta {
+        .hero-stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
-            margin-top: 34px;
-            padding-top: 18px;
+            margin-top: 40px;
+            padding-top: 20px;
             border-top: 1px solid var(--line);
-            width: min(780px, 100%);
         }
 
-        .meta-label {
-            margin-bottom: 8px;
-            color: var(--muted);
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .meta-value {
-            font-size: 1rem;
+        .stat-label {
+            color: var(--accent);
+            font-size: 0.7rem;
             font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
         }
 
         /* SECTIONS */
 
         .section {
             border-top: 1px solid var(--line);
-            padding: 82px 0;
+            padding: 84px 0;
+            scroll-margin-top: 72px;
         }
 
         .section-inner {
@@ -318,177 +311,414 @@
         }
 
         .section-head {
-            display: grid;
-            grid-template-columns: minmax(0, 520px) 1fr;
-            gap: 42px;
-            align-items: start;
-            margin-bottom: 38px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            margin-bottom: 40px;
         }
 
         .section-label {
-            margin-bottom: 12px;
-            color: var(--muted);
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
         }
 
         .section-title {
             margin: 0;
-            font-size: clamp(2.3rem, 4vw, 4.4rem);
-            line-height: 0.96;
-            letter-spacing: -0.05em;
+            font-size: clamp(1.9rem, 3.4vw, 3rem);
+            line-height: 1.04;
+            letter-spacing: -0.03em;
             text-transform: uppercase;
         }
 
         .section-intro {
             margin: 0;
-            max-width: 42rem;
+            max-width: 34rem;
             color: var(--muted);
-            font-size: 1.05rem;
+            font-size: 0.98rem;
         }
 
-        .copy {
-            max-width: 70rem;
-        }
+        /* ABOUT */
 
-        .copy p {
-            margin: 0 0 20px;
-            color: var(--muted);
-            font-size: 1.03rem;
-        }
-
-        .copy .lead {
-            color: var(--text);
-            font-size: clamp(1.4rem, 2.4vw, 2rem);
-            line-height: 1.25;
-            max-width: 46rem;
-        }
-
-        /* THANK YOU */
-
-        .thankyou-card {
-            border: 1px solid var(--line);
-            padding: clamp(30px, 6vw, 68px);
-            text-align: center;
-            background:
-                radial-gradient(circle at top right, rgba(244, 241, 234, 0.08), transparent 34%),
-                linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
-        }
-
-        .thankyou-card .big {
-            display: block;
-            margin: 0 auto;
-            max-width: 28ch;
-            font-size: clamp(2rem, 4vw, 4rem);
-            line-height: 0.98;
-            letter-spacing: -0.05em;
-            text-transform: uppercase;
-        }
-
-        .thankyou-card p {
-            margin: 22px auto 0;
-            max-width: 60rem;
-            color: var(--muted);
-            font-size: 1.08rem;
-        }
-
-        .thankyou-card .signature {
-            margin-top: 30px;
-            color: var(--text);
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-
-        .triptych {
-            margin-top: 34px;
+        .about-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 40px;
+            align-items: center;
         }
 
-        .triptych-item {
-            padding: 24px;
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.025);
-        }
-
-        .triptych-item strong {
-            display: block;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .triptych-item span {
+        .about-copy p {
+            margin: 0 0 18px;
             color: var(--muted);
+            font-size: 1.01rem;
+        }
+
+        .about-copy p.lead {
+            color: var(--text);
+            font-size: clamp(1.2rem, 1.9vw, 1.48rem);
+            line-height: 1.36;
+            font-weight: 500;
+        }
+
+        .about-thanks {
+            margin-top: 24px;
+            padding: 20px 22px;
+            border-left: 2px solid var(--accent);
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .about-thanks strong {
+            display: block;
+            color: var(--text);
+            font-size: 0.85rem;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .photo-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .photo-frame {
+            border: 1px solid var(--line);
+            overflow: hidden;
+            background: #0c0c0c;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-tall {
+            aspect-ratio: 4 / 5;
+        }
+
+        .photo-wide {
+            aspect-ratio: 4 / 5;
         }
 
         /* CLINICS */
 
-        .clinic-shell {
+        .clinic-grid {
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 28px;
-            align-items: start;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
         }
 
         .clinic-card {
-            padding: clamp(28px, 5vw, 52px);
+            padding: 28px;
             border: 1px solid var(--line);
-            background:
-                radial-gradient(circle at top left, rgba(244, 241, 234, 0.07), transparent 34%),
-                rgba(255, 255, 255, 0.025);
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
         }
 
         .clinic-card h3 {
-            margin: 0 0 16px;
-            font-size: clamp(1.8rem, 3vw, 3rem);
-            line-height: 1;
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
-            letter-spacing: -0.04em;
         }
 
         .clinic-card p {
+            margin: 0 0 16px;
             color: var(--muted);
-            margin: 0 0 18px;
+            font-size: 0.94rem;
         }
 
         .clinic-list {
             margin: 0;
-            padding-left: 20px;
+            padding: 0;
+            list-style: none;
             display: grid;
-            gap: 12px;
+            gap: 9px;
             color: var(--muted);
+            font-size: 0.91rem;
         }
 
-        .clinic-cta {
-            padding: clamp(28px, 5vw, 52px);
+        .clinic-list li {
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .clinic-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.58em;
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .clinic-footer-cta {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px 26px;
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.045);
+            background: var(--surface-strong);
         }
 
-        .clinic-cta strong {
-            display: block;
-            font-size: clamp(1.7rem, 3vw, 2.8rem);
-            line-height: 1.05;
-            text-transform: uppercase;
-            letter-spacing: -0.04em;
-        }
-
-        .clinic-cta p {
+        .clinic-footer-cta span {
             color: var(--muted);
-            margin: 16px 0 24px;
+            font-size: 0.95rem;
+        }
+
+        .clinic-footer-cta strong {
+            color: var(--text);
+        }
+
+        /* SCHEDULE */
+
+        .schedule-layout {
+            display: grid;
+            gap: 48px;
+        }
+
+        .subhead-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .subhead {
+            margin: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .updated-note {
+            font-size: 0.82rem;
+            color: var(--subtle);
+        }
+
+        .clinic-table {
+            border-top: 1px solid var(--line);
+        }
+
+        .clinic-row {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 16px;
+            align-items: center;
+            padding: 15px 4px;
+            border-bottom: 1px solid var(--line);
+            transition: background 0.15s ease;
+        }
+
+        .clinic-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .clinic-date {
+            font-weight: 600;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .clinic-loc {
+            color: var(--muted);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: rgba(244, 241, 234, 0.3);
+        }
+
+        .filter-btn.active {
+            background: var(--button-bg);
+            color: var(--button-text);
+            border-color: transparent;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .dot-open {
+            background: var(--accent);
+        }
+
+        .dot-booked {
+            background: rgba(244, 241, 234, 0.28);
+        }
+
+        .dot-pending {
+            border: 1px solid rgba(244, 241, 234, 0.45);
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .month-card {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            padding: 20px;
+        }
+
+        .month-title {
+            margin: 0 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .weekend-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .weekend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+        }
+
+        .weekend-item.is-open {
+            background: var(--accent-bg);
+            border-color: var(--accent-dim);
+        }
+
+        .weekend-item.is-open:hover {
+            border-color: var(--accent);
+            background: rgba(201, 180, 138, 0.16);
+        }
+
+        .weekend-item.is-booked {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--subtle);
+        }
+
+        .weekend-item.is-pending {
+            border-color: rgba(244, 241, 234, 0.1);
+            color: var(--muted);
+        }
+
+        .wk-date {
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .wk-status {
+            font-size: 0.76rem;
+            text-align: right;
+        }
+
+        .is-open .wk-date {
+            color: var(--text);
+        }
+
+        .is-open .wk-status {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .is-pending .wk-status {
+            font-style: italic;
+        }
+
+        .schedule-msg {
+            padding: 20px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.92rem;
         }
 
         /* VIDEO */
 
-        .video-card {
-            width: min(100%, 760px);
-            margin: 0 auto;
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .video-stack {
+            display: grid;
+            gap: 24px;
+        }
+
+        .video-card,
+        .reel-card {
             border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.035);
+            background: #0a0a0a;
             overflow: hidden;
         }
 
@@ -505,30 +735,184 @@
             display: block;
         }
 
-        /* CONTACT */
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
+        .video-meta,
+        .reel-head,
+        .reel-footer {
+            padding: 16px 20px;
         }
 
-        .contact-box {
-            padding: 30px;
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, 0.025);
+        .video-meta,
+        .reel-head {
+            border-top: 1px solid var(--line);
         }
 
-        .contact-box strong {
-            display: block;
-            margin-bottom: 10px;
-            font-size: 1.25rem;
+        .reel-head {
+            border-top: 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .video-meta h3,
+        .reel-head h3 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
             text-transform: uppercase;
         }
 
-        .contact-box p {
+        .video-meta p,
+        .reel-head p {
+            margin: 0;
             color: var(--muted);
-            margin: 0 0 20px;
+            font-size: 0.88rem;
+        }
+
+        .reel-kicker {
+            margin-bottom: 6px;
+            color: var(--accent);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .reel-poster {
+            position: relative;
+            display: block;
+            aspect-ratio: 9 / 15;
+            max-height: 660px;
+            width: 100%;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        .reel-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.35s ease, opacity 0.25s ease;
+        }
+
+        .reel-poster:hover img {
+            transform: scale(1.02);
+            opacity: 0.92;
+        }
+
+        .reel-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(5, 5, 5, 0.05) 35%, rgba(5, 5, 5, 0.86) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 24px 20px;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .reel-play {
+            width: 62px;
+            height: 62px;
+            border-radius: 999px;
+            border: 1px solid rgba(201, 180, 138, 0.65);
+            background: rgba(5, 5, 5, 0.78);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .reel-poster:hover .reel-play {
+            transform: scale(1.06);
+            background: rgba(201, 180, 138, 0.2);
+        }
+
+        .reel-play svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text);
+            margin-left: 3px;
+        }
+
+        .reel-stat {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .reel-footer {
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .reel-footer .button {
+            width: 100%;
+        }
+
+        .reel-more {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--subtle);
+        }
+
+        .reel-more-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .reel-more a {
+            color: var(--muted);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .reel-more a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 960px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* CONTACT */
+
+        .contact-panel {
+            padding: clamp(28px, 4vw, 48px);
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(circle at top right, rgba(201, 180, 138, 0.08), transparent 40%),
+                var(--surface);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .contact-panel h3 {
+            margin: 0 0 8px;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-panel p {
+            margin: 0;
+            max-width: 34rem;
+            color: var(--muted);
+            font-size: 0.96rem;
         }
 
         .contact-actions {
@@ -537,18 +921,21 @@
             gap: 12px;
         }
 
+        /* FOOTER */
+
         .footer {
             border-top: 1px solid var(--line);
-            padding: 28px 0 38px;
+            padding: 26px 0 34px;
         }
 
         .footer-row {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
             gap: 16px;
-            font-size: 0.92rem;
-            color: var(--muted);
+            font-size: 0.86rem;
+            color: var(--subtle);
         }
 
         .footer-socials {
@@ -557,32 +944,30 @@
             gap: 10px;
         }
 
-        @media (max-width: 1100px) {
-            .container {
-                width: 100%;
+        @media (max-width: 1020px) {
+            .about-grid,
+            .clinic-grid,
+            .months-grid {
+                grid-template-columns: 1fr 1fr;
             }
 
-            .hero-inner,
-            .section-head,
-            .clinic-shell,
-            .contact-grid {
+            .about-grid {
                 grid-template-columns: 1fr;
             }
 
-            .hero-copy {
-                min-height: auto;
+            .clinic-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 820px) {
             .nav {
                 grid-template-columns: 1fr auto;
                 grid-template-areas:
-                    "brand clinic"
+                    "brand cta"
                     "links links";
-                gap: 14px 18px;
-                min-height: auto;
-                padding: 18px 0;
+                padding: 14px 0;
+                gap: 10px 14px;
             }
 
             .brand {
@@ -593,61 +978,42 @@
             .nav-left {
                 grid-area: links;
                 flex-wrap: wrap;
-                gap: 18px;
+                gap: 14px;
             }
 
             .nav-right {
-                grid-area: clinic;
-            }
-
-            .nav-right .nav-link {
-                display: none;
-            }
-
-            .hero {
-                min-height: auto;
-            }
-
-            .hero-copy {
-                padding: 54px 12px 44px;
-            }
-
-            .hero-title {
-                font-size: clamp(3.2rem, 16vw, 5.8rem);
-                max-width: 7ch;
+                grid-area: cta;
             }
 
             .hero-media {
-                opacity: 0.42;
+                background-position: 62% 20%;
+                opacity: 0.72;
             }
 
-            .hero-meta,
-            .triptych {
+            .hero-stats,
+            .months-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .clinic-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
             }
         }
 
-        @media (max-width: 760px) {
+        @media (max-width: 560px) {
             .container {
-                padding-left: 12px;
-                padding-right: 12px;
+                width: 100%;
+                padding-left: 16px;
+                padding-right: 16px;
             }
 
             .section {
-                padding: 60px 0;
+                padding: 64px 0;
             }
 
-            .section-title {
-                max-width: 10ch;
-            }
-
-            .hero-title {
-                max-width: none;
-            }
-
-            .footer-row {
-                flex-direction: column;
-                align-items: flex-start;
+            .photo-pair {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -658,548 +1024,514 @@
     <script>
         /*
             ============================================================
-            EASY-TO-EDIT SITE SETTINGS
+            SITE SETTINGS
             ============================================================
-
-            IMPORTANT:
-            Replace clinicUrl below with the URL of your main training /
-            clinic website. Every "Clinic Inquiries" button on this page
-            uses this one setting.
         */
-
         const site = {
-            clinicUrl: "#clinics",
-
             email: "mfrenchy77@gmail.com",
             phone: "619-408-8954",
-
             facebookUrl: "https://www.facebook.com/MFrenchy",
             instagramUrl: "https://www.instagram.com/matt_and_navi/",
-            youtubeUrl: "https://www.youtube.com/@MFrenchy77"
+            youtubeUrl: "https://www.youtube.com/@MFrenchy77",
+            scheduleJsonUrl: "./data/public-schedule.json"
         };
     </script>
 
     <header class="site-header">
         <div class="container nav">
-
-            <div class="nav-left">
-                <a class="nav-link" href="#story">Our Story</a>
-                <a class="nav-link" href="#thank-you">Thank You</a>
+            <nav class="nav-left" aria-label="Primary navigation">
+                <a class="nav-link" href="#about">About</a>
                 <a class="nav-link" href="#clinics">Clinics</a>
+                <a class="nav-link" href="#schedule">Schedule</a>
                 <a class="nav-link" href="#video">Video</a>
-            </div>
+                <a class="nav-link" href="#contact">Contact</a>
+            </nav>
 
-            <div class="brand">Matt & Navarro</div>
+            <a class="brand" href="#top">Matt &amp; Navarro</a>
 
             <div class="nav-right">
-                <a class="nav-link" href="#contact">Contact</a>
-                <a class="nav-cta clinic-link" href="#">Clinic Inquiries</a>
+                <a class="nav-cta" href="#contact">Inquire</a>
             </div>
-
         </div>
     </header>
 
     <main>
 
-        <!-- =========================================================
-             HERO
-             ========================================================= -->
-
-        <section class="hero">
-
-            <div class="hero-media"></div>
-
+        <!-- HERO -->
+        <section class="hero" id="top">
+            <div class="hero-media" aria-hidden="true"></div>
             <div class="container hero-inner">
                 <div class="hero-copy">
-
-                    <div class="hero-topline">
-                        Team USA • WAWE World Championship • Spain 2026
-                    </div>
-
-                    <h1 class="hero-title">
-                        Matt<br>
-                        &<br>
-                        Navarro
-                    </h1>
-
+                    <div class="eyebrow">Team USA • Working Equitation</div>
+                    <h1 class="hero-title">Matt &amp;<br />Navarro</h1>
                     <p class="hero-subtitle">
-                        From a wild mustang to the Working Equitation World Championship.
-                        In September 2026, we had the incredible honor of representing the
-                        United States in Jerez de la Frontera, Spain.
+                        Working Equitation clinics, horsemanship, and coaching — brought home from
+                        representing the United States at the 2026 WAWE World Championship in Spain.
                     </p>
-
-                    <div class="hero-thank-you">
-                        <strong>We lived the dream.</strong>
-
-                        <p>
-                            What once felt almost impossible became real because an extraordinary
-                            community believed in us. To everyone who helped us get there:
-                            thank you. I hope Navarro and I made you proud.
-                        </p>
-                    </div>
 
                     <div class="hero-actions">
-                        <a class="button button-primary clinic-link" href="#">
-                            Clinic Inquiries
-                        </a>
-
-                        <a class="button button-secondary" href="#thank-you">
-                            A Thank You From Matt
-                        </a>
-                    </div>
-
-                    <div class="social-links" aria-label="Social media links">
-
-                        <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer"
-                            aria-label="Follow Matt French on Facebook">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path
-                                    d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.45-4.92 8.45-9.94Z" />
-                            </svg>
-                        </a>
-
-                        <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer"
-                            aria-label="Follow Matt and Navarro on Instagram">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path
-                                    d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" />
-                            </svg>
-                        </a>
-
-                        <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer"
-                            aria-label="Subscribe to Matt French on YouTube">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path
-                                    d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.42-4.81ZM10 15.3V8.7l5.75 3.3L10 15.3Z" />
-                            </svg>
-                        </a>
-
-                    </div>
-
-                    <div class="hero-meta">
-                        <div>
-                            <div class="meta-label">Representing</div>
-                            <div class="meta-value">Team USA</div>
-                        </div>
-
-                        <div>
-                            <div class="meta-label">Championship</div>
-                            <div class="meta-value">WAWE World Championship 2026</div>
-                        </div>
-
-                        <div>
-                            <div class="meta-label">Location</div>
-                            <div class="meta-value">Jerez de la Frontera, Spain</div>
+                        <a class="button button-primary" href="#schedule">2027 Schedule</a>
+                        <a class="button button-secondary" href="#contact">Book a Clinic</a>
+                        <div class="social-links" aria-label="Social media">
+                            <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer"
+                                aria-label="Facebook">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.45-4.92 8.45-9.94Z" />
+                                </svg>
+                            </a>
+                            <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer"
+                                aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" />
+                                </svg>
+                            </a>
+                            <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer"
+                                aria-label="YouTube">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.42-4.81ZM10 15.3V8.7l5.75 3.3L10 15.3Z" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
 
+                    <div class="hero-stats">
+                        <div>
+                            <div class="stat-label">2026 WAWE Worlds</div>
+                            <div class="stat-value">Team USA • Jerez, Spain</div>
+                        </div>
+                        <div>
+                            <div class="stat-label">World Finals</div>
+                            <div class="stat-value">3rd Cattle • 6th Speed</div>
+                        </div>
+                        <div>
+                            <div class="stat-label">Overall Standing</div>
+                            <div class="stat-value">Top US Rider at the World Championship</div>
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </section>
 
-        <!-- =========================================================
-             STORY
-             ========================================================= -->
-
-        <section class="section" id="story">
+        <!-- ABOUT -->
+        <section class="section" id="about">
             <div class="container section-inner">
-
                 <div class="section-head">
-
                     <div>
                         <div class="section-label">Our Story</div>
-                        <h2 class="section-title">
-                            From a mustang to the world stage.
-                        </h2>
+                        <h2 class="section-title">From a wild mustang to the world stage.</h2>
                     </div>
-
-                    <p class="section-intro">
-                        A wild-born mustang, ten years of partnership, and a road neither of us
-                        could have imagined when we first found each other.
-                    </p>
-
                 </div>
 
-                <div class="copy">
+                <div class="about-grid">
+                    <div class="about-copy">
+                        <p class="lead">
+                            Navarro began life wild in Nevada before finding his way to Southern California in 2016.
+                        </p>
+                        <p>
+                            Over ten years together, our partnership grew through horsemanship, film work, programs
+                            with military veterans, and climbing the levels of Working Equitation — culminating in
+                            representing Team USA at the 2026 WAWE World Championship in Jerez de la Frontera, Spain.
+                        </p>
+                        <p>
+                            Now I bring those lessons on the road: helping horses and riders build clear communication,
+                            confidence through obstacles, and trust at every level.
+                        </p>
 
-                    <p class="lead">
-                        Navarro's story began a long way from the arenas of Europe.
-                    </p>
+                        <div class="about-thanks">
+                            <strong>Thank You to Our Village</strong>
+                            Getting to Spain took an entire community — donors, clinic hosts, barns, vets, and friends
+                            who believed in a mustang on the world stage. Thank you for riding into that arena with us.
+                        </div>
+                    </div>
 
-                    <p>
-                        He was born wild in Nevada and eventually made his way to Southern California.
-                        When we found each other in 2016, neither of us had any idea where the road
-                        ahead would lead.
-                    </p>
-
-                    <p>
-                        Since then, we've made movies, worked with military veterans, traveled
-                        thousands of miles, competed across the country, climbed through the levels
-                        of Working Equitation, and eventually earned the opportunity to ride onto
-                        the world stage for Team USA.
-                    </p>
-
-                    <p>
-                        Spain wasn't simply another competition. It was the culmination of years
-                        of partnership, trust, mistakes, breakthroughs, long drives, early mornings,
-                        setbacks, and a stubborn little mustang continually showing me that he was
-                        capable of more than anyone expected.
-                    </p>
-
-                    <p>
-                        Somehow, it still feels like the beginning of the story.
-                    </p>
-
+                    <div class="photo-pair">
+                        <div class="photo-frame photo-tall">
+                            <img src="./images/Piroette.jpg" alt="Matt French and Navarro in Working Equitation dressage" />
+                        </div>
+                        <div class="photo-frame photo-wide">
+                            <img src="./images/Jumping.jpg" alt="Matt French and Navarro clearing a Working Equitation obstacle jump" />
+                        </div>
+                    </div>
                 </div>
-
-                <div class="triptych">
-
-                    <div class="triptych-item">
-                        <strong>Wild beginnings</strong>
-                        <span>
-                            Navarro began life as a wild mustang in Nevada before eventually
-                            finding his way to Southern California.
-                        </span>
-                    </div>
-
-                    <div class="triptych-item">
-                        <strong>A decade together</strong>
-                        <span>
-                            Our partnership grew through training, competition, film work,
-                            veterans programs, travel, and Working Equitation.
-                        </span>
-                    </div>
-
-                    <div class="triptych-item">
-                        <strong>Team USA</strong>
-                        <span>
-                            In 2026, that road carried us all the way to the WAWE Working
-                            Equitation World Championship in Spain.
-                        </span>
-                    </div>
-
-                </div>
-
             </div>
         </section>
 
-        <!-- =========================================================
-             THANK YOU
-             ========================================================= -->
-
-        <section class="section" id="thank-you">
-            <div class="container section-inner">
-
-                <div class="section-head">
-
-                    <div>
-                        <div class="section-label">To Our Village</div>
-                        <h2 class="section-title">
-                            Thank you for helping us live this dream.
-                        </h2>
-                    </div>
-
-                    <p class="section-intro">
-                        This journey never belonged only to Navarro and me. There was an entire
-                        community behind us every mile of the way.
-                    </p>
-
-                </div>
-
-                <div class="thankyou-card">
-
-                    <strong class="big">
-                        You didn't just help send a horse and rider to Spain.
-                        You came with us.
-                    </strong>
-
-                    <p>
-                        To everyone who donated, shared our story, attended a clinic, bought a
-                        raffle ticket, helped with Navarro, offered advice, opened a barn door,
-                        provided a place to train, sent a message, followed along from home, or
-                        simply told us, “You've got this” — thank you.
-                    </p>
-
-                    <p>
-                        Some of you contributed financially. Some gave products, services, time,
-                        transportation, feed, veterinary care, lodging, expertise, or a helping
-                        hand at exactly the moment we needed it.
-                    </p>
-
-                    <p>
-                        Others followed the journey every day and reminded me that there was an
-                        entire community back home riding into that arena with us.
-                    </p>
-
-                    <p>
-                        There is no way I can adequately thank every person who made this possible.
-                        I will never forget what you did for us.
-                    </p>
-
-                    <p>
-                        I hope Navarro and I made you proud.
-                    </p>
-
-                    <div class="signature">
-                        — Matt & Navarro
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- =========================================================
-             CLINICS
-             ========================================================= -->
-
+        <!-- CLINICS -->
         <section class="section" id="clinics">
             <div class="container section-inner">
-
                 <div class="section-head">
-
                     <div>
-                        <div class="section-label">Clinics & Training</div>
-                        <h2 class="section-title">
-                            Bring the experience to your barn.
-                        </h2>
+                        <div class="section-label">Clinics &amp; Coaching</div>
+                        <h2 class="section-title">Communication, clarity &amp; obstacles.</h2>
                     </div>
-
                     <p class="section-intro">
-                        One of the things I brought home from this journey was an even bigger
-                        perspective on training, horsemanship, Working Equitation, and what is
-                        possible when we stop putting artificial limits on our horses.
+                        Flexible, hands-on Working Equitation clinics tailored to your riders and facility — from
+                        first-time obstacle introductions to upper-level competition prep.
                     </p>
-
                 </div>
 
-                <div class="clinic-shell">
+                <div class="clinic-grid">
+                    <div class="clinic-card">
+                        <h3>Focus Areas</h3>
+                        <p>Building partnership and adjustability across every phase of Working Equitation.</p>
+                        <ul class="clinic-list">
+                            <li>Dressage fundamentals for Working Equitation</li>
+                            <li>Ease of Handling &amp; obstacle strategy</li>
+                            <li>Mock speed rounds: accuracy at pace</li>
+                            <li>Mustang training &amp; horse-rider communication</li>
+                            <li>Competition prep &amp; course walkthroughs</li>
+                        </ul>
+                    </div>
 
                     <div class="clinic-card">
-
-                        <h3>
-                            Working Equitation for every level.
-                        </h3>
-
-                        <p>
-                            I'm available for clinics, lessons, demonstrations, and Working
-                            Equitation training. Clinics can be tailored to the riders and horses
-                            at your facility — from people experiencing Working Equitation for
-                            the first time through advanced competitors working toward the upper
-                            levels.
-                        </p>
-
+                        <h3>Weekend Format</h3>
+                        <p>Structured to give every participant maximum arena time and individual feedback.</p>
                         <ul class="clinic-list">
-                            <li>Working Equitation obstacles and strategy</li>
-                            <li>Ease of Handling</li>
-                            <li>Speed</li>
-                            <li>Dressage for Working Equitation</li>
-                            <li>Building confidence and communication</li>
-                            <li>Developing horses progressively through the levels</li>
-                            <li>Mustang training and horsemanship</li>
-                            <li>Competition preparation</li>
-                            <li>Lessons learned from the road to the World Championship</li>
+                            <li>Max 12 riders (3 small groups of 4, 75-min sessions)</li>
+                            <li>Day 1: Unmounted communication workshop + afternoon obstacle session</li>
+                            <li>Day 2: Morning obstacle progression + afternoon mock speed rounds</li>
+                            <li>Optional Day 3: Up to 8 private 45–60 min lessons</li>
                         </ul>
-
                     </div>
 
-                    <div class="clinic-cta">
-
-                        <strong>
-                            Interested in bringing me to your barn?
-                        </strong>
-
-                        <p>
-                            Use the information here to learn more about clinics, then reach out directly.
-                            I'd love to come work with you.
-                        </p>
-
-                        <a class="button button-primary clinic-link" href="#">
-                            Clinic Information & Inquiries
-                        </a>
-
+                    <div class="clinic-card">
+                        <h3>Hosting &amp; Auditors</h3>
+                        <p>Designed around real barns and welcoming horse communities.</p>
+                        <ul class="clinic-list">
+                            <li>Grouped by experience &amp; competition level</li>
+                            <li>Auditors welcome and included in opening workshop</li>
+                            <li>Shared lunches &amp; optional Saturday dinner encouraged</li>
+                            <li>Formats customized for your arena &amp; obstacle setup</li>
+                        </ul>
                     </div>
-
                 </div>
 
+                <div class="clinic-footer-cta">
+                    <span><strong>Interested in hosting a clinic?</strong> Check open weekends below or reach out directly.</span>
+                    <a class="button button-primary" href="#schedule">View Open Dates</a>
+                </div>
             </div>
         </section>
 
-        <!-- =========================================================
-             VIDEO
-             ========================================================= -->
+        <!-- SCHEDULE & AVAILABILITY -->
+        <section class="section" id="schedule">
+            <div class="container section-inner">
+                <div class="section-head">
+                    <div>
+                        <div class="section-label">2026 – 2027 Calendar</div>
+                        <h2 class="section-title">Schedule &amp; availability.</h2>
+                    </div>
+                    <p class="section-intro">
+                        Confirmed clinic dates and open weekends through December 2027. Click any open weekend to
+                        inquire about hosting.
+                    </p>
+                </div>
 
+                <div class="schedule-layout">
+                    <!-- Confirmed Clinics (Simple Date & Location) -->
+                    <div>
+                        <div class="subhead-row">
+                            <h3 class="subhead">Confirmed Clinics</h3>
+                            <span class="updated-note" id="scheduleUpdated"></span>
+                        </div>
+                        <div id="clinicsContainer" class="clinic-table">
+                            <div class="schedule-msg">Loading schedule…</div>
+                        </div>
+                    </div>
+
+                    <!-- Month-by-Month Availability -->
+                    <div>
+                        <div class="subhead-row">
+                            <h3 class="subhead">Weekend Availability</h3>
+                            <div class="filter-bar" role="group" aria-label="Filter availability">
+                                <button class="filter-btn active" type="button" data-filter="all">All</button>
+                                <button class="filter-btn" type="button" data-filter="2027">2027</button>
+                                <button class="filter-btn" type="button" data-filter="open">Open Only</button>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+                            <span class="legend-item"><span class="dot dot-open"></span> Open (click to inquire)</span>
+                            <span class="legend-item"><span class="dot dot-booked"></span> Booked</span>
+                            <span class="legend-item"><span class="dot dot-pending"></span> Pending</span>
+                        </div>
+
+                        <div id="availabilityContainer" class="months-grid">
+                            <div class="schedule-msg">Loading availability…</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO -->
         <section class="section" id="video">
             <div class="container section-inner">
-
                 <div class="section-head">
-
                     <div>
-                        <div class="section-label">The Journey</div>
-                        <h2 class="section-title">
-                            Where this chapter began.
-                        </h2>
+                        <div class="section-label">Videos &amp; Highlights</div>
+                        <h2 class="section-title">Watch the journey.</h2>
                     </div>
-
                     <p class="section-intro">
-                        The moment I got to tell Navi that somehow, against all odds,
-                        we were going to Spain.
+                        From wild mustang to Team USA at the 2026 WAWE World Championship in Jerez, Spain.
                     </p>
-
                 </div>
 
-                <div class="video-card">
-                    <div class="video-embed">
+                <div class="video-grid">
+                    <div class="video-stack">
+                        <div class="video-card">
+                            <div class="video-embed">
+                                <iframe src="https://www.youtube.com/embed/GvZ7tNOPPwc"
+                                    title="Navi's Story — Matt French and Navarro"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                </iframe>
+                            </div>
+                            <div class="video-meta">
+                                <h3>Navi's Story</h3>
+                                <p>From wild Nevada mustang to international Working Equitation partner.</p>
+                            </div>
+                        </div>
 
-                        <iframe
-                            src="https://www.youtube.com/embed/yYHxYO9Kl10"
-                            title="Matt and Navarro - We're Going to Spain"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen>
-                        </iframe>
+                        <div class="video-card">
+                            <div class="video-embed">
+                                <iframe src="https://www.youtube.com/embed/yYHxYO9Kl10"
+                                    title="Matt and Navarro — We're Going to Spain"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                </iframe>
+                            </div>
+                            <div class="video-meta">
+                                <h3>We're Going to Spain</h3>
+                                <p>The moment I got to tell Navi that we had been selected for Team USA.</p>
+                            </div>
+                        </div>
+                    </div>
 
+                    <div class="reel-card">
+                        <div class="reel-head">
+                            <div class="reel-kicker">Most Watched Reel • @matt_and_navi · 193K Views</div>
+                            <h3>Wild Mustang to World Championship</h3>
+                            <p>2,188+ likes &amp; 119 comments spotlighting Matt &amp; Navarro in Jerez.</p>
+                        </div>
+                        <a class="reel-poster" href="https://www.instagram.com/reel/DdwbAoQQJhC/"
+                            target="_blank" rel="noreferrer" aria-label="Watch most watched Instagram Reel (193K views)">
+                            <img src="./images/Navi_USA.jpg"
+                                alt="Matt French and Navarro at the 2026 WAWE World Championships in Jerez" />
+                            <span class="reel-overlay">
+                                <span class="reel-play" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M8 5.14v14l11-7-11-7Z" />
+                                    </svg>
+                                </span>
+                                <span class="reel-stat">193K Views • Watch on Instagram</span>
+                            </span>
+                        </a>
+                        <div class="reel-footer">
+                            <a class="button button-primary" href="https://www.instagram.com/reel/DdwbAoQQJhC/"
+                                target="_blank" rel="noreferrer">Watch #1 Reel on Instagram &#x2197;</a>
+                            <div class="reel-more">
+                                <span>More Worlds Reels:</span>
+                                <span class="reel-more-links">
+                                    <a href="https://www.instagram.com/reel/DdL0S68DdtA/" target="_blank" rel="noreferrer">Speed Round (71.7K)</a>
+                                    <a href="https://www.instagram.com/reel/DdOaMXbPbu_/" target="_blank" rel="noreferrer">Cattle Trial (54.9K)</a>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
             </div>
         </section>
 
-        <!-- =========================================================
-             CONTACT
-             ========================================================= -->
-
+        <!-- CONTACT -->
         <section class="section" id="contact">
             <div class="container section-inner">
-
-                <div class="section-head">
-
+                <div class="contact-panel">
                     <div>
-                        <div class="section-label">Connect</div>
-                        <h2 class="section-title">
-                            Let's keep the story going.
-                        </h2>
-                    </div>
-
-                    <p class="section-intro">
-                        For clinics, training, media inquiries, demonstrations, collaborations,
-                        or questions about Matt and Navarro, reach out anytime.
-                    </p>
-
-                </div>
-
-                <div class="contact-grid">
-
-                    <div class="contact-box">
-                        <strong>Clinics & Training</strong>
-
+                        <div class="section-label">Book &amp; Connect</div>
+                        <h3>Bring a clinic to your barn.</h3>
                         <p>
-                            For clinic information, hosting details, training opportunities,
-                            and scheduling, reach out directly.
+                            For 2027 clinic dates, private training, demonstrations, or judging inquiries,
+                            send an email or text directly.
                         </p>
-
-                        <div class="contact-actions">
-                            <a class="button button-primary clinic-link" href="#">
-                                Clinic Inquiries
-                            </a>
-                        </div>
                     </div>
 
-                    <div class="contact-box">
-                        <strong>Contact Matt</strong>
-
-                        <p>
-                            For media, event, demonstration, or other inquiries, you're welcome
-                            to contact me directly.
-                        </p>
-
-                        <div class="contact-actions">
-                            <a class="button button-primary" id="emailLink" href="#">
-                                Email Matt
-                            </a>
-
-                            <a class="button button-secondary" id="phoneLink" href="#">
-                                Text Matt
-                            </a>
-                        </div>
+                    <div class="contact-actions">
+                        <a class="button button-primary" id="emailLink" href="#">Email Matt</a>
+                        <a class="button button-secondary" id="phoneLink" href="#">Text Matt</a>
                     </div>
-
                 </div>
-
             </div>
         </section>
 
     </main>
 
     <footer class="footer">
-
         <div class="container footer-row">
+            <div>Matt &amp; Navarro • Team USA Working Equitation</div>
 
-            <div>
-                Matt & Navarro • Team USA • 2026 WAWE World Championship
-            </div>
-
-            <div class="footer-socials" aria-label="Social media links">
-
-                <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer"
-                    aria-label="Follow Matt French on Facebook">
+            <div class="footer-socials" aria-label="Social media">
+                <a class="social-link facebook-link" href="#" target="_blank" rel="noreferrer" aria-label="Facebook">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.45-4.92 8.45-9.94Z" />
                     </svg>
                 </a>
-
-                <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer"
-                    aria-label="Follow Matt and Navarro on Instagram">
+                <a class="social-link instagram-link" href="#" target="_blank" rel="noreferrer" aria-label="Instagram">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" />
                     </svg>
                 </a>
-
-                <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer"
-                    aria-label="Subscribe to Matt French on YouTube">
+                <a class="social-link youtube-link" href="#" target="_blank" rel="noreferrer" aria-label="YouTube">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
                             d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.42-4.81ZM10 15.3V8.7l5.75 3.3L10 15.3Z" />
                     </svg>
                 </a>
-
             </div>
-
         </div>
-
     </footer>
 
     <script>
-        /*
-            ============================================================
-            APPLY SITE SETTINGS
-            ============================================================
-        */
-
-        document.querySelectorAll(".clinic-link").forEach(function (link) {
-            link.href = site.clinicUrl;
+        /* Apply contact & social links */
+        document.querySelectorAll(".facebook-link").forEach(function (el) {
+            el.href = site.facebookUrl;
         });
-
-        document.querySelectorAll(".facebook-link").forEach(function (link) {
-            link.href = site.facebookUrl;
+        document.querySelectorAll(".instagram-link").forEach(function (el) {
+            el.href = site.instagramUrl;
         });
-
-        document.querySelectorAll(".instagram-link").forEach(function (link) {
-            link.href = site.instagramUrl;
-        });
-
-        document.querySelectorAll(".youtube-link").forEach(function (link) {
-            link.href = site.youtubeUrl;
+        document.querySelectorAll(".youtube-link").forEach(function (el) {
+            el.href = site.youtubeUrl;
         });
 
         document.getElementById("emailLink").href =
-            "mailto:" + site.email + "?subject=" + encodeURIComponent("Matt & Navarro Inquiry");
-
+            "mailto:" + site.email + "?subject=" + encodeURIComponent("Clinic & Training Inquiry");
         document.getElementById("phoneLink").href =
             "sms:" + site.phone.replace(/[^0-9+]/g, "");
+
+        /* Render public schedule */
+        (function () {
+            var clinicsEl = document.getElementById("clinicsContainer");
+            var availEl = document.getElementById("availabilityContainer");
+            var updatedEl = document.getElementById("scheduleUpdated");
+            var scheduleData = null;
+            var activeFilter = "all";
+
+            function createEl(tag, className, text) {
+                var el = document.createElement(tag);
+                if (className) el.className = className;
+                if (typeof text === "string") el.textContent = text;
+                return el;
+            }
+
+            function renderClinics(clinics) {
+                clinicsEl.innerHTML = "";
+                if (!clinics || !clinics.length) {
+                    clinicsEl.appendChild(createEl("div", "schedule-msg", "Upcoming clinic dates will be posted soon."));
+                    return;
+                }
+                clinics.forEach(function (c) {
+                    var row = createEl("div", "clinic-row");
+                    row.appendChild(createEl("div", "clinic-date", c.dateLabel));
+                    row.appendChild(createEl("div", "clinic-loc", c.location));
+                    clinicsEl.appendChild(row);
+                });
+            }
+
+            function renderAvailability(months) {
+                availEl.innerHTML = "";
+                if (!months || !months.length) {
+                    availEl.appendChild(createEl("div", "schedule-msg", "Availability calendar coming soon."));
+                    return;
+                }
+
+                var cardsRendered = 0;
+                months.forEach(function (m) {
+                    if (activeFilter === "2027" && m.year !== 2027) return;
+
+                    var weekends = m.weekends.filter(function (w) {
+                        return activeFilter !== "open" || w.status === "open";
+                    });
+                    if (!weekends.length) return;
+
+                    var card = createEl("div", "month-card");
+                    card.appendChild(createEl("h4", "month-title", m.label));
+
+                    var list = createEl("div", "weekend-list");
+                    weekends.forEach(function (w) {
+                        var isOpen = w.status === "open";
+                        var item = createEl(isOpen ? "a" : "div", "weekend-item is-" + w.status);
+                        if (isOpen) {
+                            item.href =
+                                "mailto:" + site.email +
+                                "?subject=" + encodeURIComponent("Clinic Inquiry — " + w.fullDate);
+                            item.title = "Inquire about " + w.fullDate;
+                        }
+
+                        item.appendChild(createEl("span", "wk-date", w.weekend));
+
+                        var statusText = "Booked";
+                        if (isOpen) {
+                            statusText = "Open — Inquire";
+                        } else if (w.status === "pending") {
+                            statusText = "Pending";
+                        } else if (w.location) {
+                            statusText = "Booked • " + w.location;
+                        }
+                        item.appendChild(createEl("span", "wk-status", statusText));
+                        list.appendChild(item);
+                    });
+
+                    card.appendChild(list);
+                    availEl.appendChild(card);
+                    cardsRendered += 1;
+                });
+
+                if (cardsRendered === 0) {
+                    availEl.appendChild(createEl("div", "schedule-msg", "No weekends match this filter."));
+                }
+            }
+
+            document.querySelectorAll(".filter-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".filter-btn").forEach(function (b) {
+                        b.classList.remove("active");
+                    });
+                    btn.classList.add("active");
+                    activeFilter = btn.getAttribute("data-filter") || "all";
+                    if (scheduleData) {
+                        renderAvailability(scheduleData.availability);
+                    }
+                });
+            });
+
+            fetch(site.scheduleJsonUrl)
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
+                .then(function (data) {
+                    scheduleData = data;
+                    if (data.updatedAt) {
+                        updatedEl.textContent = "Updated " + data.updatedAt;
+                    }
+                    renderClinics(data.clinics);
+                    renderAvailability(data.availability);
+                })
+                .catch(function () {
+                    clinicsEl.innerHTML = "";
+                    availEl.innerHTML = "";
+                    clinicsEl.appendChild(createEl(
+                        "div",
+                        "schedule-msg",
+                        "Schedule is available on the live site or via a local web server. Email " + site.email + " for open dates."
+                    ));
+                });
+        })();
     </script>
 
 </body>

@@ -1,0 +1,474 @@
+{
+  "updatedAt": "2026-11-28",
+  "clinics": [
+    {
+      "dateLabel": "Dec 4\u20136, 2026",
+      "month": "December 2026",
+      "location": "Newberg, OR"
+    },
+    {
+      "dateLabel": "Jan 23\u201324, 2027",
+      "month": "January 2027",
+      "location": "Lakeside, CA"
+    },
+    {
+      "dateLabel": "Feb 6\u20138, 2027",
+      "month": "February 2027",
+      "location": "Ocala, FL"
+    },
+    {
+      "dateLabel": "Apr 9\u201315, 2027",
+      "month": "April 2027",
+      "location": "Prescott, AZ"
+    },
+    {
+      "dateLabel": "Apr 23\u201325, 2027",
+      "month": "April 2027",
+      "location": "Cashmere, WA"
+    },
+    {
+      "dateLabel": "May 1\u20132, 2027",
+      "month": "May 2027",
+      "location": "Edmonton, AB, Canada"
+    },
+    {
+      "dateLabel": "May 8\u20139, 2027",
+      "month": "May 2027",
+      "location": "Roy, WA"
+    },
+    {
+      "dateLabel": "May 15\u201316, 2027",
+      "month": "May 2027",
+      "location": "Siler City, NC"
+    },
+    {
+      "dateLabel": "May 21\u201323, 2027",
+      "month": "May 2027",
+      "location": "Maryland"
+    },
+    {
+      "dateLabel": "May 29\u201331, 2027",
+      "month": "May 2027",
+      "location": "Minden, NV"
+    },
+    {
+      "dateLabel": "Jun 5\u20137, 2027",
+      "month": "June 2027",
+      "location": "Northern Nevada"
+    },
+    {
+      "dateLabel": "Jun 26\u201327, 2027",
+      "month": "June 2027",
+      "location": "Poland"
+    },
+    {
+      "dateLabel": "Jul 29 \u2013 Aug 1, 2027",
+      "month": "July 2027",
+      "location": "Gadshill, ON, Canada"
+    }
+  ],
+  "availability": [
+    {
+      "id": "2026-12",
+      "label": "December 2026",
+      "year": 2026,
+      "month": 12,
+      "weekends": [
+        {
+          "weekend": "Dec 4\u20136",
+          "fullDate": "Dec 4\u20136, 2026",
+          "status": "booked",
+          "location": "Newberg, OR"
+        },
+        {
+          "weekend": "Dec 11\u201313",
+          "fullDate": "Dec 11\u201313, 2026",
+          "status": "open"
+        },
+        {
+          "weekend": "Dec 18\u201320",
+          "fullDate": "Dec 18\u201320, 2026",
+          "status": "open"
+        },
+        {
+          "weekend": "Dec 25\u201327",
+          "fullDate": "Dec 25\u201327, 2026",
+          "status": "booked"
+        }
+      ]
+    },
+    {
+      "id": "2027-01",
+      "label": "January 2027",
+      "year": 2027,
+      "month": 1,
+      "weekends": [
+        {
+          "weekend": "Jan 1\u20133",
+          "fullDate": "Jan 1\u20133, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jan 8\u201310",
+          "fullDate": "Jan 8\u201310, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jan 15\u201317",
+          "fullDate": "Jan 15\u201317, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jan 22\u201324",
+          "fullDate": "Jan 22\u201324, 2027",
+          "status": "booked",
+          "location": "Lakeside, CA"
+        },
+        {
+          "weekend": "Jan 29\u201331",
+          "fullDate": "Jan 29\u201331, 2027",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "2027-02",
+      "label": "February 2027",
+      "year": 2027,
+      "month": 2,
+      "weekends": [
+        {
+          "weekend": "Feb 5\u20137",
+          "fullDate": "Feb 5\u20137, 2027",
+          "status": "booked",
+          "location": "Ocala, FL"
+        },
+        {
+          "weekend": "Feb 12\u201314",
+          "fullDate": "Feb 12\u201314, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Feb 19\u201321",
+          "fullDate": "Feb 19\u201321, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Feb 26\u201328",
+          "fullDate": "Feb 26\u201328, 2027",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "2027-03",
+      "label": "March 2027",
+      "year": 2027,
+      "month": 3,
+      "weekends": [
+        {
+          "weekend": "Mar 5\u20137",
+          "fullDate": "Mar 5\u20137, 2027",
+          "status": "pending"
+        },
+        {
+          "weekend": "Mar 12\u201314",
+          "fullDate": "Mar 12\u201314, 2027",
+          "status": "pending"
+        },
+        {
+          "weekend": "Mar 19\u201321",
+          "fullDate": "Mar 19\u201321, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Mar 26\u201328",
+          "fullDate": "Mar 26\u201328, 2027",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "2027-04",
+      "label": "April 2027",
+      "year": 2027,
+      "month": 4,
+      "weekends": [
+        {
+          "weekend": "Apr 2\u20134",
+          "fullDate": "Apr 2\u20134, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Apr 9\u201311",
+          "fullDate": "Apr 9\u201311, 2027",
+          "status": "booked",
+          "location": "Prescott, AZ"
+        },
+        {
+          "weekend": "Apr 16\u201318",
+          "fullDate": "Apr 16\u201318, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Apr 23\u201325",
+          "fullDate": "Apr 23\u201325, 2027",
+          "status": "booked",
+          "location": "Cashmere, WA"
+        }
+      ]
+    },
+    {
+      "id": "2027-05",
+      "label": "May 2027",
+      "year": 2027,
+      "month": 5,
+      "weekends": [
+        {
+          "weekend": "Apr 30 \u2013 May 2",
+          "fullDate": "Apr 30 \u2013 May 2, 2027",
+          "status": "booked",
+          "location": "Edmonton, AB, Canada"
+        },
+        {
+          "weekend": "May 7\u20139",
+          "fullDate": "May 7\u20139, 2027",
+          "status": "booked",
+          "location": "Roy, WA"
+        },
+        {
+          "weekend": "May 14\u201316",
+          "fullDate": "May 14\u201316, 2027",
+          "status": "booked",
+          "location": "Siler City, NC"
+        },
+        {
+          "weekend": "May 21\u201323",
+          "fullDate": "May 21\u201323, 2027",
+          "status": "booked",
+          "location": "Maryland"
+        },
+        {
+          "weekend": "May 28\u201330",
+          "fullDate": "May 28\u201330, 2027",
+          "status": "booked",
+          "location": "Minden, NV"
+        }
+      ]
+    },
+    {
+      "id": "2027-06",
+      "label": "June 2027",
+      "year": 2027,
+      "month": 6,
+      "weekends": [
+        {
+          "weekend": "Jun 4\u20136",
+          "fullDate": "Jun 4\u20136, 2027",
+          "status": "booked",
+          "location": "Northern Nevada"
+        },
+        {
+          "weekend": "Jun 11\u201313",
+          "fullDate": "Jun 11\u201313, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jun 18\u201320",
+          "fullDate": "Jun 18\u201320, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jun 25\u201327",
+          "fullDate": "Jun 25\u201327, 2027",
+          "status": "booked",
+          "location": "Poland"
+        }
+      ]
+    },
+    {
+      "id": "2027-07",
+      "label": "July 2027",
+      "year": 2027,
+      "month": 7,
+      "weekends": [
+        {
+          "weekend": "Jul 2\u20134",
+          "fullDate": "Jul 2\u20134, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jul 9\u201311",
+          "fullDate": "Jul 9\u201311, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jul 16\u201318",
+          "fullDate": "Jul 16\u201318, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jul 23\u201325",
+          "fullDate": "Jul 23\u201325, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Jul 30 \u2013 Aug 1",
+          "fullDate": "Jul 30 \u2013 Aug 1, 2027",
+          "status": "booked",
+          "location": "Gadshill, ON, Canada"
+        }
+      ]
+    },
+    {
+      "id": "2027-08",
+      "label": "August 2027",
+      "year": 2027,
+      "month": 8,
+      "weekends": [
+        {
+          "weekend": "Aug 6\u20138",
+          "fullDate": "Aug 6\u20138, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Aug 13\u201315",
+          "fullDate": "Aug 13\u201315, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Aug 20\u201322",
+          "fullDate": "Aug 20\u201322, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Aug 27\u201329",
+          "fullDate": "Aug 27\u201329, 2027",
+          "status": "booked"
+        }
+      ]
+    },
+    {
+      "id": "2027-09",
+      "label": "September 2027",
+      "year": 2027,
+      "month": 9,
+      "weekends": [
+        {
+          "weekend": "Sep 3\u20135",
+          "fullDate": "Sep 3\u20135, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Sep 10\u201312",
+          "fullDate": "Sep 10\u201312, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Sep 17\u201319",
+          "fullDate": "Sep 17\u201319, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Sep 24\u201326",
+          "fullDate": "Sep 24\u201326, 2027",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "2027-10",
+      "label": "October 2027",
+      "year": 2027,
+      "month": 10,
+      "weekends": [
+        {
+          "weekend": "Oct 1\u20133",
+          "fullDate": "Oct 1\u20133, 2027",
+          "status": "pending"
+        },
+        {
+          "weekend": "Oct 8\u201310",
+          "fullDate": "Oct 8\u201310, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Oct 15\u201317",
+          "fullDate": "Oct 15\u201317, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Oct 22\u201324",
+          "fullDate": "Oct 22\u201324, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Oct 29\u201331",
+          "fullDate": "Oct 29\u201331, 2027",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "2027-11",
+      "label": "November 2027",
+      "year": 2027,
+      "month": 11,
+      "weekends": [
+        {
+          "weekend": "Nov 5\u20137",
+          "fullDate": "Nov 5\u20137, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Nov 12\u201314",
+          "fullDate": "Nov 12\u201314, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Nov 19\u201321",
+          "fullDate": "Nov 19\u201321, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Nov 26\u201328",
+          "fullDate": "Nov 26\u201328, 2027",
+          "status": "booked"
+        }
+      ]
+    },
+    {
+      "id": "2027-12",
+      "label": "December 2027",
+      "year": 2027,
+      "month": 12,
+      "weekends": [
+        {
+          "weekend": "Dec 3\u20135",
+          "fullDate": "Dec 3\u20135, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Dec 10\u201312",
+          "fullDate": "Dec 10\u201312, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Dec 17\u201319",
+          "fullDate": "Dec 17\u201319, 2027",
+          "status": "open"
+        },
+        {
+          "weekend": "Dec 24\u201326",
+          "fullDate": "Dec 24\u201326, 2027",
+          "status": "booked"
+        },
+        {
+          "weekend": "Dec 31, 2027 \u2013 Jan 2",
+          "fullDate": "Dec 31, 2027 \u2013 Jan 2, 2028",
+          "status": "open"
+        }
+      ]
+    }
+  ]
+}
