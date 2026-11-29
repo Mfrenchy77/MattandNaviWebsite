@@ -17,6 +17,11 @@
       "location": "Ocala, FL"
     },
     {
+      "dateLabel": "Mar 13\u201314, 2027",
+      "month": "March 2027",
+      "location": "Ramona, CA"
+    },
+    {
       "dateLabel": "Apr 9\u201315, 2027",
       "month": "April 2027",
       "location": "Prescott, AZ"
@@ -174,7 +179,8 @@
         {
           "weekend": "Mar 12\u201314",
           "fullDate": "Mar 12\u201314, 2027",
-          "status": "pending"
+          "status": "booked",
+          "location": "Ramona, CA"
         },
         {
           "weekend": "Mar 19\u201321",
