@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "clinics": [
     {
       "dateLabel": "Dec 4\u20136, 2026",
@@ -60,6 +60,11 @@
       "dateLabel": "Jun 5\u20137, 2027",
       "month": "June 2027",
       "location": "Northern Nevada"
+    },
+    {
+      "dateLabel": "Jun 12, 2027",
+      "month": "June 2027",
+      "location": "Pine Valley, CA"
     },
     {
       "dateLabel": "Jun 26\u201327, 2027",
@@ -277,7 +282,8 @@
         {
           "weekend": "Jun 11\u201313",
           "fullDate": "Jun 11\u201313, 2027",
-          "status": "open"
+          "status": "booked",
+          "location": "Pine Valley, CA"
         },
         {
           "weekend": "Jun 18\u201320",
