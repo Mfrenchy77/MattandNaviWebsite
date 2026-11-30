@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "clinics": [
     {
       "dateLabel": "Dec 4\u20136, 2026",
@@ -20,6 +20,11 @@
       "dateLabel": "Mar 13\u201314, 2027",
       "month": "March 2027",
       "location": "Ramona, CA"
+    },
+    {
+      "dateLabel": "Apr 2\u20134, 2027",
+      "month": "April 2027",
+      "location": "Boise, ID"
     },
     {
       "dateLabel": "Apr 9\u201315, 2027",
@@ -208,7 +213,8 @@
         {
           "weekend": "Apr 2\u20134",
           "fullDate": "Apr 2\u20134, 2027",
-          "status": "open"
+          "status": "booked",
+          "location": "Boise, ID"
         },
         {
           "weekend": "Apr 9\u201311",
