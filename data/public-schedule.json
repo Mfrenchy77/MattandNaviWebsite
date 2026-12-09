@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "clinics": [
     {
       "dateLabel": "Dec 4\u20136, 2026",
@@ -80,6 +80,21 @@
       "dateLabel": "Jul 29 \u2013 Aug 1, 2027",
       "month": "July 2027",
       "location": "Gadshill, ON, Canada"
+    },
+    {
+      "dateLabel": "Sep 3\u20135, 2027",
+      "month": "September 2027",
+      "location": "Newberg, OR"
+    },
+    {
+      "dateLabel": "Sep 24\u201326, 2027",
+      "month": "September 2027",
+      "location": "Hillsboro, OR"
+    },
+    {
+      "dateLabel": "Dec 17\u201319, 2027",
+      "month": "December 2027",
+      "location": "Newberg, OR"
     }
   ],
   "availability": [
@@ -375,7 +390,8 @@
         {
           "weekend": "Sep 3\u20135",
           "fullDate": "Sep 3\u20135, 2027",
-          "status": "open"
+          "status": "booked",
+          "location": "Newberg, OR"
         },
         {
           "weekend": "Sep 10\u201312",
@@ -390,7 +406,8 @@
         {
           "weekend": "Sep 24\u201326",
           "fullDate": "Sep 24\u201326, 2027",
-          "status": "open"
+          "status": "booked",
+          "location": "Hillsboro, OR"
         }
       ]
     },
@@ -474,7 +491,8 @@
         {
           "weekend": "Dec 17\u201319",
           "fullDate": "Dec 17\u201319, 2027",
-          "status": "open"
+          "status": "booked",
+          "location": "Newberg, OR"
         },
         {
           "weekend": "Dec 24\u201326",
