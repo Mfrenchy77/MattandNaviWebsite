@@ -77,6 +77,11 @@
       "location": "Poland"
     },
     {
+      "dateLabel": "Jul 9\u201311, 2027",
+      "month": "July 2027",
+      "location": "Pacific Northwest"
+    },
+    {
       "dateLabel": "Jul 29 \u2013 Aug 1, 2027",
       "month": "July 2027",
       "location": "Gadshill, ON, Canada"
@@ -333,7 +338,8 @@
         {
           "weekend": "Jul 9\u201311",
           "fullDate": "Jul 9\u201311, 2027",
-          "status": "open"
+          "status": "booked",
+          "location": "Pacific Northwest"
         },
         {
           "weekend": "Jul 16\u201318",
