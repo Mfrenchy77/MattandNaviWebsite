@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-11",
   "clinics": [
     {
       "dateLabel": "Dec 4\u20136, 2026",
@@ -15,6 +15,11 @@
       "dateLabel": "Feb 6\u20138, 2027",
       "month": "February 2027",
       "location": "Ocala, FL"
+    },
+    {
+      "dateLabel": "Feb 26\u201328, 2027",
+      "month": "February 2027",
+      "location": "Hillsboro, OR"
     },
     {
       "dateLabel": "Mar 13\u201314, 2027",
@@ -45,6 +50,11 @@
       "dateLabel": "May 8\u20139, 2027",
       "month": "May 2027",
       "location": "Roy, WA"
+    },
+    {
+      "dateLabel": "May 11\u201312, 2027",
+      "month": "May 2027",
+      "location": "Newberg, OR"
     },
     {
       "dateLabel": "May 15\u201316, 2027",
@@ -191,7 +201,8 @@
         {
           "weekend": "Feb 26\u201328",
           "fullDate": "Feb 26\u201328, 2027",
-          "status": "open"
+          "status": "booked",
+          "location": "Hillsboro, OR"
         }
       ]
     },
