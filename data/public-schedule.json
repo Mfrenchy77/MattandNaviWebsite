@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-18",
   "clinics": [
     {
       "dateLabel": "Dec 4\u20136, 2026",
@@ -25,6 +25,11 @@
       "dateLabel": "Mar 13\u201314, 2027",
       "month": "March 2027",
       "location": "Ramona, CA"
+    },
+    {
+      "dateLabel": "Mar 18, 2027",
+      "month": "March 2027",
+      "location": "Road to the Horse — Lexington, KY"
     },
     {
       "dateLabel": "Apr 2\u20134, 2027",
@@ -161,7 +166,7 @@
         {
           "weekend": "Jan 15\u201317",
           "fullDate": "Jan 15\u201317, 2027",
-          "status": "open"
+          "status": "booked"
         },
         {
           "weekend": "Jan 22\u201324",
@@ -226,7 +231,8 @@
         {
           "weekend": "Mar 19\u201321",
           "fullDate": "Mar 19\u201321, 2027",
-          "status": "booked"
+          "status": "booked",
+          "location": "Road to the Horse — Lexington, KY"
         },
         {
           "weekend": "Mar 26\u201328",
