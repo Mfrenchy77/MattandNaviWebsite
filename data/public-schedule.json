@@ -1,10 +1,15 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "clinics": [
     {
       "dateLabel": "Dec 4\u20136, 2026",
       "month": "December 2026",
       "location": "Newberg, OR"
+    },
+    {
+      "dateLabel": "Dec 28\u201329, 2026",
+      "month": "December 2026",
+      "location": "EquestFest — Burbank, CA"
     },
     {
       "dateLabel": "Jan 23\u201324, 2027",
