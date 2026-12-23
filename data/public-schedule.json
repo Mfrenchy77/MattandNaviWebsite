@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-22",
   "clinics": [
     {
       "dateLabel": "Dec 4\u20136, 2026",
@@ -115,6 +115,11 @@
       "dateLabel": "Sep 24\u201326, 2027",
       "month": "September 2027",
       "location": "Hillsboro, OR"
+    },
+    {
+      "dateLabel": "Oct 8\u201310, 2027",
+      "month": "October 2027",
+      "location": "Michigan"
     },
     {
       "dateLabel": "Dec 17\u201319, 2027",
@@ -453,7 +458,8 @@
         {
           "weekend": "Oct 8\u201310",
           "fullDate": "Oct 8\u201310, 2027",
-          "status": "pending"
+          "status": "booked",
+          "location": "Michigan"
         },
         {
           "weekend": "Oct 15\u201317",
